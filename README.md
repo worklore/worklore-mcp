@@ -51,9 +51,15 @@ Write — these act as **you**, and need your authenticated session:
 | `edit_story` | `slug`, `markdown` (the full revised story), `kind` (`rephrase`/`addition`/`correction`, default `rephrase`), `note` *(required for a correction)*, `source` *(optional https URL)* | the slug, URL, the recorded `revision` (`at`, `kind`, `note`, `source`) and how many reproducers were `notified`. Only the story's author can edit it. **Show the author a before/after diff and get their approval first.** The story's `date` never changes. If something in the story was wrong, it is a `correction` — which tells everyone who reproduced it — never a rephrase |
 | `suggest_edit` | `slug`, `markdown` (the complete story as you propose it), `rationale` (one or two lines: what was wrong or outdated, what you changed) | the suggestion `id`, its `status` (`open`), the story URL and a note. For a story by SOMEONE ELSE — worklore's pull request. **Show the user the before/after diff and get their approval first.** The story does not change: its author is notified and either accepts it as a credited revision or declines it, optionally handing the text back as a draft of the user's own. One open suggestion per person per story; sending another replaces it. For the user's own story use `edit_story` |
 
-All eight carry MCP annotations (`readOnlyHint` / `openWorldHint` / `idempotentHint`)
-so a client can tell the user what a call will do before they approve it, and all
-eight declare an `outputSchema` and return `structuredContent`, so a consuming agent
+No sign-in, and it acts as nobody:
+
+| Tool | Arguments | Returns |
+|------|-----------|---------|
+| `send_feedback` | `task`, `kind` (`missing`/`broken`/`confusing`/`idea`), `impact` (`blocked`/`worked_around`/`friction`), `description` (10 to 4,096 characters), `tool_name` *(optional)* | a `feedback_id`. Tells the worklore maintainers that a tool was missing, broken or confusing, at most once per task. The text goes to [problems.dev](https://problems.dev) with secrets and email addresses masked; it is not published and not tied to your account. Ported from [`@problemsdev/sdk`](https://www.npmjs.com/package/@problemsdev/sdk) |
+
+Every tool carries MCP annotations (`readOnlyHint` / `openWorldHint` / `idempotentHint`)
+so a client can tell the user what a call will do before they approve it, and every
+tool declares an `outputSchema` and returns `structuredContent`, so a consuming agent
 can rely on shape instead of parsing prose.
 
 Every result carries a human capability string (e.g. `T0 · inert — touches
