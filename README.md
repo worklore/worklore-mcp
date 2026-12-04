@@ -39,6 +39,7 @@ Read-only — no sign-in needed (public stories only; `check_capability` with a
 | `check_capability` | `text` or `url` | tier (T0–T4) + `sha256` + findings (`file:line`) + endpoints, plus behavioral red flags — capability disclosure |
 | `get_story` | `slug` | the story's full markdown (narrative + "Reproduce this" contract) **with** its capability tier + findings |
 | `search_stories` | `query` *(optional)* | matching stories (title/summary/tags/stack), each with its capability string |
+| `explore_keywords` | `keyword`, `query`, `group` *(all optional)* | the keyword map: every story tag with its count in four editorial groups (tools and agents, building blocks, practices, off the clock), and one keyword's stories when `keyword` is given. Clients that render MCP Apps (`io.modelcontextprotocol/ui`) show it as an interactive explorer: filter, pick a keyword, read a story into the chat, open its page; every other client gets the same data as text. The same map is https://worklore.dev/ and each keyword is https://worklore.dev/t/<keyword> |
 | `suggest_for_project` | `context` | up to 3 stories worth reproducing here, with why + tier |
 
 Write — these act as **you**, and need your authenticated session:
@@ -48,6 +49,7 @@ Write — these act as **you**, and need your authenticated session:
 | `report_reproduction` | `slug`, `result` (`worked`/`partial`/`failed`), `note` *(optional)* | the recorded reproduction. `failed` is a useful report and must never be inflated |
 | `report_check` | `slug`, `result` (`has_problem`/`no_problem`), `note` *(optional)* | the recorded result of a story's read-only "Check if this applies to you" section, run in your project. Only for stories that have one (`get_story` says `has_check: true`). **Never record "not applicable"** — when your project does not match the check's preconditions, don't call it. One result per person per story; the latest replaces the earlier one |
 | `publish_story` | `markdown`, or the parts (`title`, `narrative`, `reproduce`, `tags`, `type`, `stack`) | the published story's slug + URL. **Only ever call this with the author's explicit approval of the full draft** |
+| `upload_image` | `data_base64` (the image file, base64-encoded), `content_type` (`image/png`/`image/jpeg`/`image/webp`) | a `https://worklore.dev/images/...` URL for a story's `image:` field or an embedded `![alt](url)`, plus `bytes` and `metadata_stripped`. For an author with a local screenshot, diagram or photo and nowhere to host it. Up to about 4 MB; EXIF and GPS are stripped, the name is random, 30 uploads per person per day. **The URL is public as soon as it returns** (unlisted), so upload only what the author wants in a public story |
 | `edit_story` | `slug`, `markdown` (the full revised story), `kind` (`rephrase`/`addition`/`correction`, default `rephrase`), `note` *(required for a correction)*, `source` *(optional https URL)* | the slug, URL, the recorded `revision` (`at`, `kind`, `note`, `source`) and how many reproducers were `notified`. Only the story's author can edit it. **Show the author a before/after diff and get their approval first.** The story's `date` never changes. If something in the story was wrong, it is a `correction` — which tells everyone who reproduced it — never a rephrase |
 | `suggest_edit` | `slug`, `markdown` (the complete story as you propose it), `rationale` (one or two lines: what was wrong or outdated, what you changed) | the suggestion `id`, its `status` (`open`), the story URL and a note. For a story by SOMEONE ELSE — worklore's pull request. **Show the user the before/after diff and get their approval first.** The story does not change: its author is notified and either accepts it as a credited revision or declines it, optionally handing the text back as a draft of the user's own. One open suggestion per person per story; sending another replaces it. For the user's own story use `edit_story` |
 
@@ -75,6 +77,7 @@ for everyone, every day — all readable without an account:
 | `worklore://guide` | How to use worklore through MCP: search, read a story **with** the user before acting, reproduce it, report honestly (`failed` is useful), x-ray unfamiliar skills and prompts with `check_capability`, publish or edit only with the user's approval |
 | `worklore://story-format` | The story format: frontmatter fields, the narrative, the "Reproduce this" contract (prerequisites / your agent will need from you / steps / verify), the optional read-only check, fail stories, proposals, sanitising, the exact-references rule. Read it before drafting a story |
 | `worklore://access` | What answers without a token and what needs sign-in — rendered from the one access table the server enforces |
+| `ui://worklore/keywords` | The `explore_keywords` view (MCP Apps, `text/html;profile=mcp-app`): HTML for a host to render, not a document for the model. `ui://worklore/keywords.skybridge` is the same view under the OpenAI Apps SDK MIME type |
 
 Stories are reached through one **resource template**, `worklore://story/{slug}`
 (`resources/templates/list`). Public stories read without a token; a private
@@ -178,7 +181,7 @@ rendered as `docs/ACCESS.md`); the summary below is generated from it.
 
 - **Methods with no credential:** `initialize`, `notifications/initialized`, `notifications/cancelled`, `ping`, `tools/list`, `resources/list`, `resources/read`, `resources/templates/list`, `prompts/list`.
 - **Tools with no credential:** `search_stories`, `get_story`, `suggest_for_project`, `check_capability` (without `url`) — public stories only; a private story answers exactly like a missing one.
-- **Need a signed-in session:** `check_capability` with `url`, `report_reproduction`, `report_check`, `publish_story`, `edit_story`, `suggest_edit`. Without one they answer `401` with a `WWW-Authenticate` header pointing at the authorization server.
+- **Need a signed-in session:** `check_capability` with `url`, `report_reproduction`, `report_check`, `publish_story`, `edit_story`, `suggest_edit`, `upload_image`. Without one they answer `401` with a `WWW-Authenticate` header pointing at the authorization server.
 - A JSON-RPC batch answers without a token only if every message in it does.
 <!-- /generated -->
 
