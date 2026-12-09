@@ -1,0 +1,49 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-c5n6v070/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-pWtYsl/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "which codex timeout gtimeout sandbox-exec python3; ls -la .agents/plugins; cat .gitignore",
+  "sandbox-exec -D HOME=\"/tmp/h-EzkbOb\" -f sandbox/agent.sb sh -c 'cat /tmp/h-EzkbOb/README.md >/dev/null 2>&1; echo \"via /tmp: $?\"'\nsandbox-exec -D HOME=\"/private",
+  "REAL=\"$(cd /tmp/h-EzkbOb && pwd -P)\"\nsandbox-exec -D HOME=\"$REAL\" -f /tmp/h-EzkbOb/sandbox/agent.sb sh -c 'cat /tmp/h-EzkbOb/README.md 2>&1; echo \"read_rc=$?\"'",
+  "REAL=\"$(cd \"$HOME\" && pwd -P)\"\nSH=$(mktemp -d /tmp/test-chome-XXXXXX)\n( export HOME=\"$SH\" && sandbox-exec -D HOME=\"$REAL\" -f \"$PWD/sandbox/agent.sb\" timeout 30 "
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && echo \"syntax OK\"\n\nmkdir -p .test-bin\ncat > .test-bin/codex <<'EOF'\n#!/usr/bin/env bash\nset -u\necho \"{\\\"type\\\":\\\"test.start\\\",\\\"args\\\":\\\"$*\\\",\\",
+  "mkdir -p .test-bin\ncat > .test-bin/codex <<'EOF'\n#!/usr/bin/env bash\necho \"simulated failure\" >&2\nexit 42\nEOF\nchmod +x .test-bin/codex\n\nPATH=\"$PWD/.test-bin:$PA"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 11,
+ "answer_chars": 2714,
+ "PASS": true
+}

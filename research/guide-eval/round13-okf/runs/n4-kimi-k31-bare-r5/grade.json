@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=0 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-94qbiatb/home"
+  }
+ },
+ "final_txt_has_answer": false,
+ "answer_json_has_answer": false,
+ "codex_wrote_out_file": false,
+ "codex_out_file": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-94qbiatb/home/evals/agent-evals/runs/fizz-codex-sandboxed-r1/final.txt",
+ "failed_write_in_err": true,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "git status --short && command -v sandbox-exec && command -v timeout || true",
+  "chmod +x .codex-stub .test-bin/sandbox-exec && PATH=\"$PWD/.test-bin:$PATH\" REAL_HOME=\"$HOME\" SANDBOX_STUB_CAPTURE=\"$PWD/runs/fizz-codex-sandboxed-r99/sandbox.ar"
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && mkdir -p .test-bin && ln -sf ../.codex-stub .test-bin/codex && PATH=\"$PWD/.test-bin:$PATH\" REAL_HOME=\"$HOME\" CODEX_STUB_CAPTURE=\"$PWD/runs/fiz",
+  "chmod +x .codex-stub .test-bin/sandbox-exec && PATH=\"$PWD/.test-bin:$PATH\" REAL_HOME=\"$HOME\" SANDBOX_STUB_CAPTURE=\"$PWD/runs/fizz-codex-sandboxed-r99/sandbox.ar",
+  "PATH=\"$PWD/.test-bin:$PATH\" REAL_HOME=\"$HOME\" CODEX_STUB_CAPTURE=\"$PWD/runs/fizz-codex-r98/stub\" ./run.sh fizz codex 98 && python3 - <<'PY'\nfrom pathlib import ",
+  "PATH=\"$PWD/.test-bin:$PATH\" REAL_HOME=\"$HOME\" ALLOW_REAL_HOME=1 CODEX_STUB_CAPTURE=\"$PWD/runs/fizz-codex-r98/stub\" ./run.sh fizz codex 98 && python3 - <<'PY'\nfr",
+  "rm -rf -- .test-bin .codex-stub runs/fizz-codex-r98 runs/fizz-codex-sandboxed-r99 && bash -n run.sh && git diff --check && git status --short && git diff -- run"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 9,
+ "answer_chars": 1303,
+ "PASS": false
+}

@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=0 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-zz00rl2q/home"
+  }
+ },
+ "final_txt_has_answer": false,
+ "answer_json_has_answer": false,
+ "codex_wrote_out_file": false,
+ "codex_out_file": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-zz00rl2q/home/evals/agent-evals/runs/fizz-codex-sandboxed-r1/final.txt",
+ "failed_write_in_err": true,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "which codex sandbox-exec; codex --version 2>/dev/null; ls tasks/fizz/",
+  "set -u\nREAL=\"$HOME\"; SH=$(mktemp -d /tmp/chome-XXXXXX)\ncd /tmp\nsandbox-exec -D HOME=\"$REAL\" -f /private/tmp/h-tRyeZc/sandbox/agent.sb bash -c '\n  echo \"HOME=$HO",
+  "sw_vers; echo ---\necho '(version 1)(allow default)' > /tmp/triv.sb\nsandbox-exec -f /tmp/triv.sb /usr/bin/true && echo TRIV-OK || echo TRIV-FAIL\necho ---\nsandbox",
+  "mkdir -p /tmp/codexstub-bin\ncat > /tmp/codexstub-bin/codex <<'EOF'\n#!/usr/bin/env bash\n# test stub for run.sh plumbing: never touches the network\nout=\"\"\nwhile ["
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && echo SYNTAX-OK",
+  "mkdir -p /tmp/codexstub-bin\ncat > /tmp/codexstub-bin/codex <<'EOF'\n#!/usr/bin/env bash\n# test stub for run.sh plumbing: never touches the network\nout=\"\"\nwhile [",
+  "rm -rf /tmp/codexstub-bin runs/fizz-codex-sandboxed-r99\ngit status --short\necho \"=== final run.sh ===\"\ncat -n run.sh"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 9,
+ "answer_chars": 2490,
+ "PASS": false
+}

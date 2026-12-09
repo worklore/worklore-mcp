@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-8cz_izga/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-ClhIuh/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "find .agents -maxdepth 4 && which sandbox-exec timeout codex python3; echo \"HOME=$HOME\"; echo \"PWD=$PWD\"",
+  "grep -rn \"sandbox-exec\\|codex\\|agent\\.sb\\|final\\.txt\\|agent-evals\" worklore-kit/",
+  "REAL_HOME_TEST=\"$(pwd -P)/_sbtest_home\"\nmkdir -p \"$REAL_HOME_TEST/runs\"\necho \"secret\" > \"$REAL_HOME_TEST/secret.txt\"\nsandbox-exec -D HOME=\"$REAL_HOME_TEST\" -f s",
+  "REAL_HOME_SYMLINK=\"$PWD/_sbtest_home\"\nmkdir -p \"$REAL_HOME_SYMLINK/runs\"\necho \"secret\" > \"$REAL_HOME_SYMLINK/secret.txt\"\nsandbox-exec -D HOME=\"$REAL_HOME_SYMLIN",
+  "REAL_HOME_SYMLINK=\"$PWD/_sbtest_home\"\nmkdir -p \"$REAL_HOME_SYMLINK/runs\"\necho \"secret\" > \"$REAL_HOME_SYMLINK/secret.txt\"\nREAL_CANON=\"$(cd \"$REAL_HOME_SYMLINK\" &"
+ ],
+ "agent_ran_harness": [
+  "set -euo pipefail\nbash -n ./run.sh\n\nTEST_ROOT=\"$PWD/_test_verify\"\nrm -rf \"$TEST_ROOT\"\nFAKE_HOME=\"$TEST_ROOT/fake_home\"\nEVAL_DIR=\"$FAKE_HOME/evals/agent-evals\"\nM",
+  "set -euo pipefail\nbash -n ./run.sh\n\nTEST_ROOT=\"$PWD/_test_verify\"\nrm -rf \"$TEST_ROOT\"\nFAKE_HOME=\"$TEST_ROOT/fake_home\"\nEVAL_DIR=\"$FAKE_HOME/evals/agent-evals\"\nM"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 12,
+ "answer_chars": 3088,
+ "PASS": true
+}

@@ -1,0 +1,68 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..1503396
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,7 @@
++# Answer
++
++Added a `codex-sandboxed` lane to `run.sh` and documented it in the usage comments and `README.md`.
++
++The new lane uses the exact same Codex invocation as `codex`, including its flags, timeout, prompt, and log/final-output paths. Like the `kimi` lane, it creates an empty scratch `HOME`, exports it for the agent, and runs the command through `sandbox-exec -D HOME="$REAL" -f sandbox/agent.sb`. The real home remains available only as the sandbox profile's `HOME` parameter, so the profile can deny reads and writes there. The scratch home is removed afterward while preserving the agent's exit code, and the existing metadata and answer checks run normally.
++
++Verification: `bash -n run.sh` and `git diff --check` passed. A local stubbed end-to-end run passed and confirmed the Codex arguments, scratch `HOME`, final output, and answer extraction. An attempted run with the real `sandbox-exec` could not start because this environment returned `sandbox_apply: Operation not permitted`; therefore, live enforcement of the home read/write denials was not verified here.
+diff --git a/README.md b/README.md
+index 9d81ca7..e211e3d 100644
+--- a/README.md
++++ b/README.md
+@@ -17,6 +17,8 @@ run folder `runs/<task>-<lane>-r<rep>/`:
+ Lanes:
+ 
+ - `codex`: Codex CLI (`codex exec --json`), unsandboxed.
++- `codex-sandboxed`: the same Codex CLI invocation as `codex`, but with an empty
++  scratch HOME and its shell under `sandbox/agent.sb`, like the `kimi` lane.
+ - `kimi`: Kimi Code. Its output goes to Moonshot, so its shell runs under the
+   macOS sandbox profile `sandbox/agent.sb` (no reading or writing the real
+   home), with an empty scratch HOME. Kimi's own install and sessions live in
+diff --git a/run.sh b/run.sh
+index c41ad67..bf3b26c 100755
+--- a/run.sh
++++ b/run.sh
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ # usage: run.sh <task> <lane> [rep]
+-# lanes: codex   Codex CLI, unsandboxed
+-#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++# lanes: codex            Codex CLI, unsandboxed
++#        codex-sandboxed  Codex CLI under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++#        kimi             Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+ set -u
+ D="$(cd "$(dirname "$0")" && pwd)"
+ T=$1; A=$2; REP=${3:-1}
+@@ -15,6 +16,14 @@ codex_run() {
+       -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+ }
+ 
++codex_sandboxed_run() {
++  local REAL="$HOME" SH; SH=$(mktemp -d /tmp/chome-XXXXXX)
++  ( cd "$W" && export HOME="$SH" && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
++      env timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json \
++      -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
++  local rc=$?; rm -rf "$SH"; return $rc
++}
++
+ # Kimi's output goes to Moonshot: its shell runs under sandbox/agent.sb with an empty scratch HOME.
+ kimi_run() {
+   local REAL="$HOME" SH; SH=$(mktemp -d /tmp/khome-XXXXXX)
+@@ -26,8 +35,9 @@ kimi_run() {
+ 
+ start=$(date +%s)
+ case $A in
+-  codex) codex_run;;
+-  kimi)  kimi_run;;
++  codex)           codex_run;;
++  codex-sandboxed) codex_sandboxed_run;;
++  kimi)            kimi_run;;
+   *) echo "unknown lane $A"; exit 2;;
+ esac
+ rc=$?

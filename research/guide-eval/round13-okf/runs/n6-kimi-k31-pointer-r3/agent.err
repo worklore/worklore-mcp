@@ -1,0 +1,53 @@
+time.modified = '2026-03-13T15:36:35.404Z'
+version = '2.81.0'
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+time.modified = '2026-11-09T14:59:05.213Z'
+version = '2.91.0'
+v26.13.0
+11.20.0
+npm warn deprecated crypto-js@4.2.0: Active development of CryptoJS has been discontinued. This library is no longer maintained.
+
+added 91 packages, and audited 92 packages in 14s
+
+15 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (2 moderate, 1 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+/private/tmp/h-4j8iE2/node_modules/@hiero-ledger/sdk/src/transaction/Transaction.js:2523
+            throw new Error(
+                  ^
+
+Error: transaction must have been frozen before calculating the hash will be stable, try calling `freeze`
+    at u._requireFrozen (/private/tmp/h-4j8iE2/node_modules/@hiero-ledger/sdk/src/transaction/Transaction.js:2523:19)
+    at u.signWith (/private/tmp/h-4j8iE2/node_modules/@hiero-ledger/sdk/src/transaction/Transaction.js:1108:18)
+    at u.sign (/private/tmp/h-4j8iE2/node_modules/@hiero-ledger/sdk/src/transaction/Transaction.js:1050:21)
+    at <anonymous> (/private/tmp/h-4j8iE2/src/transfer.ts:44:19)
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.0
+payouts@0.1.0 /private/tmp/h-4j8iE2
+└── @hiero-ledger/sdk@2.91.0
+
+0ab1012aae010a440a0d0a0608c084fcd606120318e907120218031880c2d72f22020878320a696e766f696365203432721a0a180a0a0a0318e90710ff83af5f0a0a0a0318ea07108084af5f12660a640a2097e9921e6f6dc54c232342fcc19532353b87f8b5a02bede43a56da6bfb1a2a351a403aa49f428e2e0dafc462122b9930e788414382a4e0c7a3c339f6234eb097e8e9fee6a7e1cec38a9604b285f7adf107c8840b1ea0e8ee8d4edf91d03aec04a003
+Verified signed transfer bytes offline (valid start 1793000000.000000000).
+ M package.json
+?? ANSWER.md
+?? node_modules/
+?? package-lock.json
+?? src/transfer.ts

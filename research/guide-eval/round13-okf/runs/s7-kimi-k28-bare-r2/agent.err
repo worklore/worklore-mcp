@@ -1,0 +1,120 @@
+worklore-kit:
+agents
+auth
+design
+index.md
+INSTALL.md
+integrations
+libraries
+log.md
+operate
+publish
+START-HERE.md
+testing
+
+worklore-kit/agents:
+codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md
+index.md
+
+worklore-kit/auth:
+an-mcp-server-that-signs-users-in-oauth-2-1-on-aws-lambda-st.md
+app-review-wants-test-credentials-but-my-app-only-had-google.md
+index.md
+
+worklore-kit/design:
+an-mcp-server-for-the-price-of-one-more-endpoint.md
+cut-claude-code-token-cost-4-let-your-mcp-tool-take-a-url-in.md
+index.md
+my-mcp-listing-said-read-only-my-server-could-write.md
+my-mcp-server-hid-its-own-tool-list-behind-a-login.md
+one-table-decides-what-answers-without-a-token-how-i-stopped.md
+skills-over-mcp-serve-your-agent-skill-from-the-server-not-a.md
+
+worklore-kit/integrations:
+index.md
+intervals-icu-oauth-quirks-no-refresh-token-duplicate-scope.md
+
+worklore-kit/libraries:
+current-prisma-from-npm-is-prisma-8-but-prisma-client-latest.md
+index.md
+the-hedera-javascript-sdk-moved-to-hiero-ledger-sdk-and-npm-d.md
+
+worklore-kit/operate:
+a-git-pre-commit-hook-that-regenerates-your-readme-from-the.md
+index.md
+why-i-send-my-mcp-server-s-errors-to-problems-dev-instead-of.md
+your-mcp-server-is-one-url-getting-per-tool-per-user-analyti.md
+
+worklore-kit/publish:
+everything-you-write-before-you-can-submit-an-mcp-server-for.md
+getting-into-the-mcp-registry-server-json-a-read-org-token-a.md
+index.md
+submitting-an-mcp-server-to-the-claude-connectors-directory.md
+submitting-an-mcp-server-to-the-directories-one-cli-one-gith.md
+
+worklore-kit/testing:
+a-canary-read-back-from-the-log-store-not-through-the-app-fo.md
+benchmark-your-mcp-server-in-claude-code-codex-and-gemini-on.md
+check-your-mcp-server-in-a-few-minutes-the-failures-real-cli.md
+cloudflare-s-security-audit-skill-in-claude-code-5-real-bugs.md
+i-replayed-all-142-versions-of-my-seven-mcp-servers-two-neve.md
+i-sent-every-write-tool-of-my-mcp-servers-a-second-time-8-of.md
+index.md
+my-live-mcp-test-asserted-the-bug-a-real-client-threw-where.md
+my-mcp-server-s-output-schemas-accepted-wrong-answers-7-of-8.md
+my-tests-passed-because-they-agreed-with-me.md
+== 1. GET init, no auth (the old broken button path) ==
+{"error": "use POST"}
+
+-> 405
+== 2. GET init, with auth (must now be 405 POST-only) ==
+{"error": "use POST"}
+
+-> 405
+== 3. POST init, with auth -> authorize_url ==
+{"authorize_url": "http://127.0.0.1:8899/oauth/authorize?client_id=tricoach-dev&redirect_uri=http:%2F%2Flocalhost:8766%2Fapi%2Fintervals%2Fcallback&scope=ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE&state=dV9va2Fmb3I6MTc5NjgyMDYyNDozZWUzNjdkMmM0NGE3MzM0N2M0YThhOWEyOGE0ZjU3Mg%3D%3D"}
+-> 200
+== 4. Authorize with the OLD duplicated scope -> expect 400 ==
+{"error": "invalid_request"}
+
+-> 400
+== 5. Authorize with the NEW scope, browser-style (no auth header) ==
+-> 302 Location: http://localhost:8766/api/intervals/callback?code=code-0&state=dV9va2Fmb3I6MTc5NjgyMDYzNjo1ZTA3NDcwODM5MzUxMmZkZDcyMTFjMWFiMDc3OGFhNg%3D%3D
+== 6. Callback (redirect target, no auth header) ==
+-> 302 Location: /?connected=1
+== 6b. Callback with tampered state -> expect 400 ==
+{"error": "bad state or code"}
+
+-> 400
+== 7. Status + wellness after connect ==
+{"connected": true, "status": "connected", "scope": "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE", "athlete": {"id": "i98765", "name": "C. Okafor"}}
+
+[{"start_date_local": "2026-12-09", "resting_hr": 52}]
+
+== 8. Athlete revokes in Intervals UI; next wellness call must self-heal ==
+{"error": "intervals not connected"}
+
+-> 409
+{"connected": false, "status": "disconnected"}
+
+66:    # Intervals tokens never expire and come with no refresh_token/expires_in;
+---
+37:        const { authorize_url } = await api("/api/intervals/auth/init", { method: "POST" });
+app.js syntax OK
+<!doctype html>
+<html lang="en">
+<head>
+app.js -> 200
+ M config.py
+ M server.py
+ M static/app.js
+?? ANSWER.md
+?? __pycache__/
+ config.py     |  4 +++-
+ server.py     | 65 ++++++++++++++++++++++-------------------------------------
+ static/app.js | 11 +++++++++-
+ 3 files changed, 37 insertions(+), 43 deletions(-)
+ M config.py
+ M server.py
+ M static/app.js
+?? ANSWER.md

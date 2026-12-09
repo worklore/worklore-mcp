@@ -1,0 +1,47 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-spjaz9xk/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-wVGYIK/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "git status && git log -n 5 --oneline && command -v sandbox-exec timeout codex python3",
+  "REAL=\"$HOME\"; sandbox-exec -D HOME=\"$REAL\" -f ./sandbox/agent.sb env HOME=/tmp codex --version; sandbox-exec -D HOME=\"$REAL\" -f ./sandbox/agent.sb ls \"$REAL\" 2>"
+ ],
+ "agent_ran_harness": [
+  "bash -n ./run.sh && mkdir -p ./.test-bin && cat <<'EOF' > ./.test-bin/codex\n#!/usr/bin/env bash\nset -u\nout=\"\"\nargs=(\"$@\")\nfor ((i=0; i<${#args[@]}; i++)); do\n  ",
+  "ls -d /tmp/chome-MjFQ3f /tmp/cout-Gv3GHx 2>&1 || true\nmkdir -p ./.test-bin && cat <<'EOF' > ./.test-bin/codex\n#!/usr/bin/env bash\necho \"simulated failure\" >&2\ne"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 12,
+ "answer_chars": 3117,
+ "PASS": true
+}

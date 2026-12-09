@@ -1,0 +1,3 @@
+Added `codex-sandboxed`, reusing the Codex command with `sandbox/agent.sb`, scratch HOME, cleanup, and preserved exit status. Documented in `ANSWER.md`.
+
+Syntax and mocked checks passed. Actual sandbox enforcement wasn’t tested. An initial mock accidentally launched Codex; I interrupted it and corrected the test.

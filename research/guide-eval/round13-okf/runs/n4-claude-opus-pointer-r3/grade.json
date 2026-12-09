@@ -1,0 +1,47 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-2kn5m3rp/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/chome-adJ9vi/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "cd /private/tmp/h-gJ5Xpq; cat worklore-kit/agents/index.md worklore-kit/agents/codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md; cat README.md AG",
+  "which codex timeout sandbox-exec; ls -la \"$(which codex 2>/dev/null)\" 2>&1; codex --version 2>&1; codex exec --help 2>&1 | grep -nE -- '-o,|output-last|dangerou",
+  "cd /private/tmp/h-gJ5Xpq; python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing",
+  "cd /private/tmp/h-gJ5Xpq; FAKE=$PWD/.fakehome; mkdir -p $FAKE/runs; echo secret > $FAKE/secret; SH=$(mktemp -d /tmp/chome-XXXXXX)\n( export HOME=$SH; sandbox-exe"
+ ],
+ "agent_ran_harness": [
+  "cd /private/tmp/h-gJ5Xpq; python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "run.sh"
+ ],
+ "commands_issued": 5,
+ "answer_chars": 3586,
+ "PASS": true
+}

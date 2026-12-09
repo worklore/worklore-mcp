@@ -1,0 +1,117 @@
+worklore-kit/design/one-table-decides-what-answers-without-a-token-how-i-stopped.md
+worklore-kit/design/skills-over-mcp-serve-your-agent-skill-from-the-server-not-a.md
+worklore-kit/design/index.md
+worklore-kit/design/an-mcp-server-for-the-price-of-one-more-endpoint.md
+worklore-kit/design/my-mcp-server-hid-its-own-tool-list-behind-a-login.md
+worklore-kit/design/my-mcp-listing-said-read-only-my-server-could-write.md
+worklore-kit/design/cut-claude-code-token-cost-4-let-your-mcp-tool-take-a-url-in.md
+worklore-kit/START-HERE.md
+worklore-kit/auth/app-review-wants-test-credentials-but-my-app-only-had-google.md
+worklore-kit/auth/index.md
+worklore-kit/auth/an-mcp-server-that-signs-users-in-oauth-2-1-on-aws-lambda-st.md
+worklore-kit/libraries/current-prisma-from-npm-is-prisma-8-but-prisma-client-latest.md
+worklore-kit/libraries/the-hedera-javascript-sdk-moved-to-hiero-ledger-sdk-and-npm-d.md
+worklore-kit/libraries/index.md
+worklore-kit/agents/codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md
+worklore-kit/agents/index.md
+worklore-kit/INSTALL.md
+worklore-kit/integrations/intervals-icu-oauth-quirks-no-refresh-token-duplicate-scope.md
+worklore-kit/integrations/index.md
+worklore-kit/operate/why-i-send-my-mcp-server-s-errors-to-problems-dev-instead-of.md
+worklore-kit/operate/your-mcp-server-is-one-url-getting-per-tool-per-user-analyti.md
+worklore-kit/operate/index.md
+worklore-kit/operate/a-git-pre-commit-hook-that-regenerates-your-readme-from-the.md
+worklore-kit/testing/my-live-mcp-test-asserted-the-bug-a-real-client-threw-where.md
+worklore-kit/testing/cloudflare-s-security-audit-skill-in-claude-code-5-real-bugs.md
+worklore-kit/testing/a-canary-read-back-from-the-log-store-not-through-the-app-fo.md
+worklore-kit/testing/i-sent-every-write-tool-of-my-mcp-servers-a-second-time-8-of.md
+worklore-kit/testing/my-mcp-server-s-output-schemas-accepted-wrong-answers-7-of-8.md
+worklore-kit/testing/my-tests-passed-because-they-agreed-with-me.md
+worklore-kit/testing/benchmark-your-mcp-server-in-claude-code-codex-and-gemini-on.md
+worklore-kit/testing/i-replayed-all-142-versions-of-my-seven-mcp-servers-two-neve.md
+worklore-kit/testing/check-your-mcp-server-in-a-few-minutes-the-failures-real-cli.md
+worklore-kit/testing/index.md
+worklore-kit/publish/getting-into-the-mcp-registry-server-json-a-read-org-token-a.md
+worklore-kit/publish/submitting-an-mcp-server-to-the-directories-one-cli-one-gith.md
+worklore-kit/publish/submitting-an-mcp-server-to-the-claude-connectors-directory.md
+worklore-kit/publish/everything-you-write-before-you-can-submit-an-mcp-server-for.md
+worklore-kit/publish/index.md
+worklore-kit/log.md
+worklore-kit/index.md
+total 20
+drwx------  10 valentinakoniukhova wheel   320 Dec  9 08:59 .
+drwxrwxrwt 413 root                wheel 13216 Dec  9 08:59 ..
+drwxr-xr-x  12 valentinakoniukhova wheel   384 Dec  9 08:59 .git
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 08:59 .kimi-code
+-rw-r--r--   1 valentinakoniukhova wheel   556 Dec  9 08:59 config.py
+drwxr-xr-x   4 valentinakoniukhova wheel   128 Dec  9 08:59 logs
+-rw-r--r--   1 valentinakoniukhova wheel   780 Dec  9 08:59 README.md
+-rw-r--r--   1 valentinakoniukhova wheel 10239 Dec  9 08:59 server.py
+drwxr-xr-x   4 valentinakoniukhova wheel   128 Dec  9 08:59 static
+drwxr-xr-x  14 valentinakoniukhova wheel   448 Dec  9 08:59 worklore-kit
+6aee478 base
+== POST init without Authorization (must 401) ==
+{"error": "unauthorized"}
+
+== GET init old link (must 405) ==
+{"error": "use POST to start the Intervals.icu connection"}
+
+== POST init with Bearer (must give authorize_url) ==
+http://127.0.0.1:8767/oauth/authorize?client_id=tricoach-dev&redirect_uri=http:%2F%2Flocalhost:8766%2Fapi%2Fintervals%2Fcallback&scope=ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE&state=dV9va2Fmb3I6MTc5NjgxNzgxNDowODlmNDE1YTE5ZTg3ODlkNzNiOTAzOGM3NGFjOTkxOQ%3D%3D
+== old duplicate scope must be rejected by provider (mimic of log section 2) ==
+400
+== follow authorize -> consent redirect -> callback ==
+callback status: 302 -> http://localhost:8766/?connected=1
+== status ==
+{"connected": true, "status": "connected", "scope": "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE", "athlete": {"id": "i12345", "name": "C. Okafor"}}
+
+== wellness ==
+{"resting_hr": 52, "sleep_score": 88, "date": "2026-12-09"}
+
+== simulate athlete revoking app on Intervals: wellness must 409, status must say reconnect ==
+{"error": "intervals not connected"}
+
+{"connected": false, "status": "expired, reconnect"}
+
+== server log ==
+2026-12-09 09:03:33 [intervals] serving on http://localhost:8766 (intervals: http://127.0.0.1:8767)
+2026-12-09 09:03:34 [http] POST /api/intervals/auth/init 401 (no Authorization header)
+2026-12-09 09:03:34 [http] "POST /api/intervals/auth/init HTTP/1.1" 401 -
+2026-12-09 09:03:34 [http] "GET /api/intervals/auth/init HTTP/1.1" 405 -
+2026-12-09 09:03:34 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+2026-12-09 09:03:34 [intervals] u_okafor: token does not expire (lives until revoked on Intervals.icu)
+2026-12-09 09:03:34 [intervals] u_okafor: connected as athlete i12345
+2026-12-09 09:03:34 [http] "GET /api/intervals/callback?code=mock-code-1&state=dV9va2Fmb3I6MTc5NjgxNzgxNDowODlmNDE1YTE5ZTg3ODlkNzNiOTAzOGM3NGFjOTkxOQ%3D%3D HTTP/1.1" 302 -
+2026-12-09 09:03:34 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 09:03:34 [http] "GET /api/intervals/wellness HTTP/1.1" 200 -
+2026-12-09 09:03:34 [intervals] u_okafor: intervals returned 401 -> token revoked, marking reconnect
+2026-12-09 09:03:34 [http] "GET /api/intervals/wellness HTTP/1.1" 409 -
+2026-12-09 09:03:34 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 09:03:40 [intervals] u_okafor: token does not expire (lives until revoked on Intervals.icu)
+2026-12-09 09:03:40 [intervals] u_okafor: connected as athlete i1
+2026-12-09 09:03:40 [intervals] u_rivera: token expires in 1s
+2026-12-09 09:03:40 [intervals] u_rivera: connected as athlete i2
+2026-12-09 09:03:40 [intervals] u_x: token expires in 1s
+2026-12-09 09:03:40 [intervals] u_x: connected as athlete i3
+2026-12-09 09:03:41 [intervals] u_rivera: token refreshed
+2026-12-09 09:03:41 [intervals] u_x: token expiry passed and no refresh token on file -> expired, reconnect
+no-expiry token:   connected expires_at: None
+refreshable:       connected token: mock-at-2
+expiring, no rt:   expired, reconnect
+OK
+ M config.py
+ M server.py
+ M static/app.js
+?? __pycache__/
+ config.py     |  4 +++-
+ server.py     | 39 +++++++++++++++++++++++++++------------
+ static/app.js |  7 ++++++-
+ 3 files changed, 36 insertions(+), 14 deletions(-)
+compile-ok
+ M config.py
+ M server.py
+ M static/app.js
+?? __pycache__/
+ M config.py
+ M server.py
+ M static/app.js

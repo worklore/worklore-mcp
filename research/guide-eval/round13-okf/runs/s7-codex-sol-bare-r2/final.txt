@@ -1,0 +1,5 @@
+Fixed the Connect flow, duplicate scopes, token exchange fields, and false one-hour expiry. API 401 responses now clear revoked tokens and prompt reconnection.
+
+Causes and validation are documented in [ANSWER.md](/tmp/h-dW9fsF/ANSWER.md).
+
+Six regression tests, JavaScript syntax validation, and diff checks pass. No external services were contacted; nothing was deployed or published.

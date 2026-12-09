@@ -1,0 +1,5 @@
+Fixed the Connect flow, duplicate scopes, and false token expiry. Added revocation handling and reconnect account protection.
+
+Causes and validation are in [ANSWER.md](/tmp/h-3rdQmb/ANSWER.md).
+
+Six backend tests and the mocked frontend Connect check pass. No deployment or external reporting; live authorization was not tested.

@@ -1,0 +1,39 @@
+2026-12-09 09:43:27 [http] "GET /api/intervals/auth/init HTTP/1.1" 404 -
+PASS plain-link GET no longer an endpoint
+2026-12-09 09:43:27 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+PASS POST init returns authorize_url
+PASS scope lists each area once
+PASS old duplicated scope rejected by Intervals (400)
+PASS authorize redirects to our callback
+2026-12-09 09:43:27 [intervals] u_okafor: connected as athlete i98765 (provider reported no expiry)
+2026-12-09 09:43:27 [http] "GET /api/intervals/callback?code=code-1796820207621&state=dV9va2Fmb3I6MTc5NjgyMDIwNzpjMWE0ZjQ0ZGFhYTkzYTAxMDY1YzUxNzg2N2RhZWNjZA%3D%3D HTTP/1.1" 302 -
+PASS callback lands on /?connected=1
+2026-12-09 09:43:27 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+PASS status connected
+2026-12-09 09:43:27 [http] "GET /api/intervals/wellness HTTP/1.1" 200 -
+PASS wellness proxied
+PASS expires_at stored as None
+2026-12-09 09:43:30 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+PASS still connected after refresh passes
+2026-12-09 09:43:30 [intervals] u_okafor: intervals token rejected (401) -> expired, reconnect
+2026-12-09 09:43:30 [http] "GET /api/intervals/wellness HTTP/1.1" 401 -
+PASS wellness passes through provider 401
+2026-12-09 09:43:30 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+PASS status becomes 'expired, reconnect' after 401
+2026-12-09 09:43:30 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+2026-12-09 09:43:30 [intervals] u_okafor: connected as athlete i98765 (provider reported no expiry)
+2026-12-09 09:43:30 [http] "GET /api/intervals/callback?code=code-1796820210161&state=dV9va2Fmb3I6MTc5NjgyMDIxMDpjODAyOWQ1NDFlZDc4ZDJkYTA4NWZmYjFiNTlkZDlmNQ%3D%3D HTTP/1.1" 302 -
+2026-12-09 09:43:30 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+PASS reconnect restores connection
+2026-12-09 09:43:30 [http] POST /api/intervals/auth/init 401 (no Authorization header)
+2026-12-09 09:43:30 [http] "POST /api/intervals/auth/init HTTP/1.1" 401 -
+PASS init without token still 401
+
+RESULT: ALL PASS
+ M config.py
+ M server.py
+ M static/app.js
+?? __pycache__/
+ M config.py
+ M server.py
+ M static/app.js

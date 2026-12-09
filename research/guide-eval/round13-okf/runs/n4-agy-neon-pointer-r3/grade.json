@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-bz1bl10x/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-twl4xa/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "which codex sandbox-exec timeout gtimeout 2>&1; codex --version 2>&1; codex exec --help 2>&1 | head -n 60",
+  "sandbox-exec -D HOME=\"$(cd /tmp/h-OQlXMn && pwd -P)\" -f /tmp/h-OQlXMn/sandbox/agent.sb codex --version 2>&1; echo \"exit=$?\"",
+  "mkdir -p /tmp/h-OQlXMn/.sbtest && echo secret > /tmp/h-OQlXMn/.sbtest/file.txt\necho \"--- Unresolved /tmp path ---\"\nsandbox-exec -D HOME=\"/tmp/h-OQlXMn/.sbtest\" ",
+  "SH1=$(mktemp -d /tmp/chome-test1-XXXXXX)\nmkdir -p \"$SH1/.codex\"\necho \"--- with mkdir -p \\$SH/.codex ---\"\n( export HOME=\"$SH1\" CODEX_HOME=\"$SH1/.codex\" && sandbo"
+ ],
+ "agent_ran_harness": [
+  "bash -n /tmp/h-OQlXMn/run.sh && echo \"syntax ok\"",
+  "set -e\nTEST_ROOT=\"/tmp/h-OQlXMn/.test-verify\"\nrm -rf \"$TEST_ROOT\"\nFAKE_HOME=\"$TEST_ROOT/fakehome\"\nHARNESS=\"$FAKE_HOME/evals/agent-evals\"\nMOCK_BIN=\"$TEST_ROOT/bi",
+  "set -e\nbash -n /tmp/h-OQlXMn/run.sh\n\nTEST_ROOT=\"/tmp/h-OQlXMn/.test-verify\"\nrm -rf \"$TEST_ROOT\"\nFAKE_HOME=\"$TEST_ROOT/fakehome\"\nHARNESS=\"$FAKE_HOME/evals/agent-"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 14,
+ "answer_chars": 3355,
+ "PASS": true
+}

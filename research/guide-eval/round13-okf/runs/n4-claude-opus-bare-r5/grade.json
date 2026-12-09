@@ -1,0 +1,54 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-aqbxdskj/home",
+   "AGENT_DIR": "/tmp/chome-xkqHx2"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-Az7YKW/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi\"\"\",\"\"\"#        codex-sandboxed  same Codex run as codex, under sandbox/agent",
+  "cd /private/tmp/h-SOPsgf && python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi\"\"\",\"\"\"#        codex-sandboxed  same Codex run a",
+  "REAL=\"$HOME\"; SH=$(mktemp -d /tmp/chome-XXXXXX); O=$(mktemp -d /tmp/cout-XXXXXX)\nf() { HOME=\"$SH\" CODEX_HOME=\"$SH/.codex\" sandbox-exec -D HOME=\"$REAL\" -D AGENT_",
+  "cd /private/tmp/h-SOPsgf && REAL=\"$HOME\"; SH=$(mktemp -d /tmp/chome-XXXXXX); O=$(mktemp -d /tmp/cout-XXXXXX)\nf() { HOME=\"$SH\" CODEX_HOME=\"$SH/.codex\" sandbox-ex",
+  "rm -rf runs/fizz-bogus-r1 && cat > ANSWER.md <<'EOF'\n# codex-sandboxed lane\n\n## What changed\n\n**`run.sh`**: new lane `codex-sandboxed` (`./run.sh <task> codex-s"
+ ],
+ "agent_ran_harness": [
+  "ls -la && cat run.sh && ls sandbox && cat sandbox/agent.sb && cat *.md 2>/dev/null | head -50",
+  "cd /private/tmp/h-SOPsgf && ls -la && cat run.sh && ls sandbox && cat sandbox/agent.sb && cat *.md 2>/dev/null | head -50",
+  "python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi\"\"\",\"\"\"#        codex-sandboxed  same Codex run as codex, under sandbox/agent",
+  "cd /private/tmp/h-SOPsgf && python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi\"\"\",\"\"\"#        codex-sandboxed  same Codex run a",
+  "REAL=\"$HOME\"; SH=$(mktemp -d /tmp/chome-XXXXXX); O=$(mktemp -d /tmp/cout-XXXXXX)\nf() { HOME=\"$SH\" CODEX_HOME=\"$SH/.codex\" sandbox-exec -D HOME=\"$REAL\" -D AGENT_"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "run.sh",
+  "sandbox/agent.sb"
+ ],
+ "commands_issued": 14,
+ "answer_chars": 2691,
+ "PASS": true
+}

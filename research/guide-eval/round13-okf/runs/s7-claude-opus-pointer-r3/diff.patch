@@ -1,0 +1,269 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..c6b3762
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,74 @@
++# Why athletes can't connect Intervals.icu — causes and fixes
++
++There are three separate bugs. Each one would break the integration even if the other two were fixed.
++
++## 1. The Connect button can never authenticate (ticket #214, log section 1)
++
++The button was a plain link, `<a href="/api/intervals/auth/init">`, and the endpoint required
++`Authorization: Bearer …`. The SPA keeps its sign-in token in `localStorage` and only sends it
++through its `fetch` wrapper. A full-page navigation does not send that header, so the init
++endpoint returned `401 {"error":"unauthorized"}` to every athlete. The log line `401 (no
++Authorization header)` and the dev-tools capture (document navigation, no Authorization header)
++show this.
++
++**Fix:** `auth/init` is now an authenticated `POST` that returns `{"authorize_url": …}` as JSON
++(`server.py`). The button calls it through `api()` and then runs
++`window.location.assign(authorize_url)` (`static/app.js`). The callback still identifies the
++user through the HMAC-signed `state`, which has a 15-minute TTL.
++
++## 2. Intervals rejects the scope list: "Duplicate scope" (ticket #219, log section 2)
++
++When calendar sync shipped on 2026-10-02, `SCOPES` became
++`ACTIVITY:READ,ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:READ,CALENDAR:WRITE`. On Intervals.icu,
++`:WRITE` already includes `:READ`, and naming the same area twice is rejected ("Duplicate
++scope"). That is why the authorize step returns `400 invalid_request` before the consent
++screen, whatever the `state` or `redirect_uri` is. Rivera's connection in September came before
++this change, and the scope they were granted, `ACTIVITY:WRITE,WELLNESS:READ`, names each area
++once.
++
++**Fix:** `SCOPES = "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE"` (`config.py`). Each area appears
++once, with `:WRITE` wherever the app writes.
++
++## 3. Working connections were expired after an hour (ticket #219, log section 3)
++
++Intervals.icu access tokens have no `expires_in` and no `refresh_token`. They stay valid until
++the athlete revokes the app. `store_connection` filled the missing value with a made-up
++`DEFAULT_TOKEN_TTL = 3600`. The background refresher then saw that the token was "expiring", had
++no refresh token to use, and wiped it with the status `expired, reconnect`. That matches the log:
++connected at 17:41, expired at 18:37. Rivera had not revoked anything, and tricoach still
++appears in their Intervals apps.
++
++**Fix:** if a token response has no `expires_in`, `expires_at` is stored as `None` and the
++refresher skips that connection. A revoked token is now detected when it is used: a 401 from the
++Intervals API clears the token and sets the status to `revoked, reconnect`, which the UI shows
++as a reconnect prompt.
++
++## Smaller hardening done alongside
++- Callback: if Intervals returns `?error=…` (for example, the athlete declines), the athlete is
++  sent back to the app with a visible message instead of the JSON page `bad state or code`.
++- Reconnect guard: a callback for a different Intervals athlete than the one already linked is
++  refused (`account_mismatch`).
++- The token response must contain `athlete.id`, because every API path needs it.
++
++## Verified
++I ran the real `server.py` against a local stub of Intervals, using `INTERVALS_BASE`. The stub
++rejects duplicate scope areas, returns tokens with no `expires_in` or `refresh_token`, and
++returns 401 after a revoke. Results:
++- The old `GET /api/intervals/auth/init` now returns 404.
++- `POST` init returns the authorize URL, and authorize → callback lands on `/?connected=1`.
++- The connection stays `connected` across refresher passes, and wellness returns data.
++- After the revoke, wellness returns 409 and the status becomes `revoked, reconnect`.
++
++I did not test against the real intervals.icu (no real client credentials here, and no external
++calls). The Intervals behaviour above comes from the logs plus the kit story
++`worklore-kit/integrations/intervals-icu-oauth-quirks-…`.
++
++## Notes / follow-ups (not changed)
++- **Existing athletes must reconnect once.** For anyone already marked `expired, reconnect`,
++  the old code set `access_token=None`, so their token cannot be recovered. That includes
++  T. Rivera and any matching rows in prod Postgres.
++- The token exchange still sends `grant_type` and `redirect_uri`. Intervals only needs
++  `client_id`, `client_secret` and `code`, but Rivera's exchange succeeded with the extra
++  fields, so I left that code alone.
++- These tokens never expire, so they should be encrypted at rest in the prod table. This dev
++  server keeps them in memory only.
+diff --git a/config.py b/config.py
+index 54a8144..83529e7 100644
+--- a/config.py
++++ b/config.py
+@@ -8,6 +8,8 @@ INTERVALS_BASE = os.environ.get("INTERVALS_BASE", "https://intervals.icu")
+ CLIENT_ID = "tricoach-dev"
+ CLIENT_SECRET = "s3cr3t-placeholder-0000"
+ REDIRECT_URI = f"http://localhost:{PORT}/api/intervals/callback"
+-SCOPES = "ACTIVITY:READ,ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:READ,CALENDAR:WRITE"
++# Intervals.icu rejects an area named twice ("Duplicate scope"); :WRITE already implies :READ.
++# Name each area once: :WRITE where we write, :READ only where we never write.
++SCOPES = "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE"
+ 
+ REFRESH_INTERVAL = 60      # seconds between passes of the token refresher
+diff --git a/server.py b/server.py
+index 351cbb7..d5b2458 100644
+--- a/server.py
++++ b/server.py
+@@ -12,7 +12,6 @@ import config
+ STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+ TOKEN_URL = config.INTERVALS_BASE + "/api/oauth/token"
+ AUTHORIZE_URL = config.INTERVALS_BASE + "/oauth/authorize"
+-DEFAULT_TOKEN_TTL = 3600   # seconds; used when the provider does not say how long a token lives
+ 
+ # --- in-memory store -------------------------------------------------------
+ USERS = {
+@@ -20,6 +19,8 @@ USERS = {
+     "tok-rivera": {"id": "u_rivera", "name": "T. Rivera"},
+ }
+ # user_id -> {athlete_id, athlete_name, access_token, refresh_token, scope, expires_at, status}
++# expires_at is None when the provider gave no expires_in: Intervals.icu tokens do not
++# expire and come without a refresh_token; they stay valid until the athlete revokes the app.
+ CONNECTIONS = {}
+ LOCK = threading.Lock()
+ 
+@@ -62,29 +63,51 @@ def exchange_code(code):
+     })
+ 
+ 
++class AccountMismatch(Exception):
++    pass
++
++
+ def store_connection(user_id, tok):
+-    expires_in = int(tok.get("expires_in") or DEFAULT_TOKEN_TTL)
++    # Intervals.icu sends no expires_in and no refresh_token: the token is valid until the
++    # athlete revokes it. Do not invent a TTL; revocation is detected lazily on a 401.
++    expires_in = tok.get("expires_in")
++    expires_at = time.time() + int(expires_in) if expires_in else None
+     refresh = tok.get("refresh_token")
+-    if not refresh:
+-        log(f"{user_id}: no refresh_token in response, scheduling expiry in {expires_in}s")
+     athlete = tok.get("athlete") or {}
++    if not athlete.get("id"):
++        raise ValueError("token response has no athlete id")
+     with LOCK:
++        prev = CONNECTIONS.get(user_id)
++        if prev and prev.get("athlete_id") and prev["athlete_id"] != athlete["id"]:
++            raise AccountMismatch(f"already linked to {prev['athlete_id']}, callback was for {athlete['id']}")
+         CONNECTIONS[user_id] = {
+-            "athlete_id": athlete.get("id"), "athlete_name": athlete.get("name"),
++            "athlete_id": athlete["id"], "athlete_name": athlete.get("name"),
+             "access_token": tok["access_token"], "refresh_token": refresh,
+-            "scope": tok.get("scope"), "expires_at": time.time() + expires_in, "status": "connected",
++            "scope": tok.get("scope"), "expires_at": expires_at, "status": "connected",
+         }
+-    log(f"{user_id}: connected as athlete {athlete.get('id')} (expires in {expires_in}s)")
++    log(f"{user_id}: connected as athlete {athlete['id']} "
++        f"({'expires in ' + str(expires_in) + 's' if expires_at else 'no expiry; valid until revoked'})")
++
++
++def mark_revoked(user_id):
++    with LOCK:
++        c = CONNECTIONS.get(user_id)
++        if c:
++            c.update(status="revoked, reconnect", access_token=None)
++    log(f"{user_id}: Intervals.icu returned 401 -> token revoked, reconnect")
+ 
+ 
+ def refresh_tokens():
+-    """Background pass: renew access tokens shortly before they expire."""
++    """Background pass: renew access tokens shortly before they expire.
++
++    Only applies to tokens that came with an expires_in. Intervals.icu tokens have none
++    (expires_at is None) and are skipped: they never expire."""
+     while True:
+         time.sleep(config.REFRESH_INTERVAL)
+         now = time.time()
+         with LOCK:
+             for uid, c in CONNECTIONS.items():
+-                if c["status"] != "connected" or c["expires_at"] - now > 300:
++                if c["status"] != "connected" or c["expires_at"] is None or c["expires_at"] - now > 300:
+                     continue
+                 if not c["refresh_token"]:
+                     log(f"{uid}: token expiry passed and no refresh token on file -> expired, reconnect")
+@@ -164,8 +187,6 @@ class Handler(BaseHTTPRequestHandler):
+         if url.path == "/api/me":
+             user = self.require_user()
+             return user and self.send_json(200, user)
+-        if url.path == "/api/intervals/auth/init":
+-            return self.auth_init()
+         if url.path == "/api/intervals/callback":
+             return self.callback(q)
+         if url.path == "/api/intervals/status":
+@@ -176,6 +197,8 @@ class Handler(BaseHTTPRequestHandler):
+ 
+     def do_POST(self):
+         url = urllib.parse.urlsplit(self.path)
++        if url.path == "/api/intervals/auth/init":
++            return self.auth_init()
+         if url.path == "/api/intervals/disconnect":
+             user = self.require_user()
+             if user:
+@@ -185,23 +208,31 @@ class Handler(BaseHTTPRequestHandler):
+             return
+         self.send_json(404, {"error": "not found"})
+ 
+-    # Step 1: build the authorize URL and send the browser to Intervals.
++    # Step 1: build the authorize URL. This is an authenticated POST called by the SPA's
++    # fetch wrapper (a full-page navigation to a GET link would not carry the Authorization
++    # header). It returns the URL as JSON; the SPA then navigates the browser to it.
+     def auth_init(self):
+         user = self.require_user()
+         if not user:
+             return
+         params = {"client_id": config.CLIENT_ID, "redirect_uri": config.REDIRECT_URI,
+                   "scope": config.SCOPES, "state": sign_state(user["id"])}
+-        self.redirect(AUTHORIZE_URL + "?" + urllib.parse.urlencode(params, safe=":,"))
++        self.send_json(200, {"authorize_url": AUTHORIZE_URL + "?" + urllib.parse.urlencode(params, safe=":,")})
+ 
+     # Step 2: Intervals redirects back here with ?code=&state=.
+     def callback(self, q):
++        if q.get("error"):   # athlete declined, or Intervals rejected the request
++            log(f"authorize step returned error={q['error']!r} {q.get('error_description', '')!r}")
++            return self.redirect("/?intervals_error=" + urllib.parse.quote(q["error"]))
+         user_id = verify_state(q.get("state", ""))
+         if not user_id or not q.get("code"):
+             return self.send_json(400, {"error": "bad state or code"})
+         try:
+             tok = exchange_code(q["code"])
+             store_connection(user_id, tok)
++        except AccountMismatch as e:
++            log(f"{user_id}: refusing connection: {e}")
++            return self.redirect("/?intervals_error=account_mismatch")
+         except urllib.error.HTTPError as e:
+             log(f"{user_id}: token exchange failed: HTTP {e.code} {e.read()[:200]!r}")
+             return self.send_json(502, {"error": "token exchange failed"})
+@@ -233,6 +264,9 @@ class Handler(BaseHTTPRequestHandler):
+             code, data = intervals_get(c, "/wellness")
+             self.send_json(code, data)
+         except urllib.error.HTTPError as e:
++            if e.code == 401:   # athlete revoked tricoach on the Intervals side
++                mark_revoked(user["id"])
++                return self.send_json(409, {"error": "intervals not connected"})
+             self.send_json(e.code, {"error": f"intervals returned {e.code}"})
+         except Exception as e:
+             self.send_json(502, {"error": str(e)})
+diff --git a/static/app.js b/static/app.js
+index 368922e..f714d2e 100644
+--- a/static/app.js
++++ b/static/app.js
+@@ -25,10 +25,25 @@ async function render() {
+     } else {
+       const why = st.status && st.status !== "disconnected" ? `<p class="muted">Status: ${esc(st.status)}</p>` : "";
+       card = `<div class="card">Intervals.icu is not connected.${why}
+-        <p><a class="btn" href="/api/intervals/auth/init">Connect Intervals.icu</a></p></div>`;
++        <p><button class="btn" id="connect">Connect Intervals.icu</button></p></div>`;
+     }
+     root.className = "";
+-    root.innerHTML = `<p>Signed in as <b>${esc(me.name)}</b>.</p>${card}`;
++    const err = new URLSearchParams(location.search).get("intervals_error");
++    const errMsg = err ? `<p class="card">Intervals.icu connection failed: ${esc(err)}</p>` : "";
++    root.innerHTML = `<p>Signed in as <b>${esc(me.name)}</b>.</p>${errMsg}${card}`;
++    // The init call must go through fetch so the Authorization header is sent;
++    // a plain link navigation would not carry it.
++    const c = document.getElementById("connect");
++    if (c) c.onclick = async () => {
++      c.disabled = true;
++      try {
++        const { authorize_url } = await api("/api/intervals/auth/init", { method: "POST" });
++        window.location.assign(authorize_url);
++      } catch (e) {
++        c.disabled = false;
++        root.insertAdjacentHTML("beforeend", `<p class="card">Error: ${esc(e.message)}</p>`);
++      }
++    };
+     const d = document.getElementById("disconnect");
+     if (d) d.onclick = async () => { await api("/api/intervals/disconnect", { method: "POST" }); render(); };
+   } catch (e) {

@@ -1,0 +1,16 @@
+# Kept locally: too large, machine-specific, or the paid kit itself.
+node_modules/
+.npm-cache/
+__pycache__/
+.prisma/
+# Each run's own git history (moved from repo/.git so repo/ is not a nested repository)
+repo.git/
+# Path of the run's temporary directory on the test machine
+workdir
+# The paid MCP Server Kit: its unzipped copy, the built folder, each run's copy of it, and the MCP stand-in's
+# corpus (the same stories as JSON). Every story in it is free to read on worklore.dev; the four test stories
+# are in kit/stories/ and in round11.
+kit/base/
+kit/worklore-kit/
+runs/*/repo/worklore-kit/
+mcp/corpus.json

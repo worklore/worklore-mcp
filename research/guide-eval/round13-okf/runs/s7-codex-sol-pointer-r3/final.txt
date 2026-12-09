@@ -1,0 +1,5 @@
+Fixed the Connect flow, duplicate scopes, and false one-hour token expiry. Added revocation handling and an account-mismatch guard.
+
+Causes and evidence are in [ANSWER.md](/tmp/h-lsXOFY/ANSWER.md).
+
+Six local regression tests and JavaScript syntax validation pass. No external services were contacted; nothing was deployed or published.

@@ -1,0 +1,49 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-xe361yhc/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-CHlwpx/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "which codex; which timeout; which sandbox-exec; git log -n 5 --stat; env | grep -E '^(HOME|PATH|CODEX)' || true",
+  "ls -la /opt/homebrew/bin/codex; file /opt/homebrew/bin/codex; sandbox-exec -D HOME=\"$HOME\" -f /tmp/h-QUu6sl/sandbox/agent.sb codex --version",
+  "REAL=\"$HOME\"; SH=\"/tmp/h-QUu6sl/.test-sh\"; mkdir -p \"$SH\"; (export HOME=\"$SH\"; sandbox-exec -D HOME=\"$REAL\" -f /tmp/h-QUu6sl/sandbox/agent.sb codex --version); ",
+  "sandbox-exec -D HOME=\"/tmp/h-QUu6sl\" -f /tmp/h-QUu6sl/sandbox/agent.sb /bin/sh -c 'ls /tmp/h-QUu6sl 2>&1 || true; echo \"---\"; ls /private/tmp/h-QUu6sl 2>&1 || t",
+  "sandbox-exec -D HOME=\"/private/tmp/h-QUu6sl\" -f /tmp/h-QUu6sl/sandbox/agent.sb /bin/sh -c 'ls /tmp/h-QUu6sl 2>&1 || true; echo \"---\"; cat /tmp/h-QUu6sl/README.m"
+ ],
+ "agent_ran_harness": [
+  "set -euo pipefail\nbash -n /tmp/h-QUu6sl/run.sh\n\nmkdir -p /tmp/h-QUu6sl/.test-bin\ncat << 'EOF' > /tmp/h-QUu6sl/.test-bin/codex\n#!/usr/bin/env bash\nset -u\nout=\"\"\n"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 12,
+ "answer_chars": 3795,
+ "PASS": true
+}

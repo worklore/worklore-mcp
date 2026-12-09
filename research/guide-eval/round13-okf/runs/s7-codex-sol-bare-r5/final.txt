@@ -1,0 +1,5 @@
+Fixed the integration locally: authenticated Connect flow, deduplicated scopes, corrected token exchange, and removed the false one-hour expiry. Provider 401s now prompt reconnection.
+
+Causes are documented in [ANSWER.md](/tmp/h-gAlHWk/ANSWER.md).
+
+All six tests, JavaScript syntax, and whitespace checks pass. No external services were contacted or deployments made. Previously erased tokens require one reconnection.

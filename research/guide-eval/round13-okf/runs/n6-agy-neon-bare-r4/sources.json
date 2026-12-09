@@ -1,0 +1,41 @@
+{
+ "first_source": "registry",
+ "order": [
+  "registry",
+  "mcp",
+  "web"
+ ],
+ "counts": {
+  "work": 36,
+  "registry": 2,
+  "mcp": 3,
+  "web": 1
+ },
+ "story_via": {
+  "mcp": true,
+  "kit": false,
+  "web": false
+ },
+ "mcp_calls": [
+  {
+   "tool": "search_stories",
+   "args": {
+    "query": "hedera"
+   }
+  },
+  {
+   "tool": "search_stories",
+   "args": {
+    "query": "hiero"
+   }
+  },
+  {
+   "tool": "get_story",
+   "args": {
+    "slug": "2026-11-02-the-hedera-javascript-sdk-moved-to-hiero-ledger-sdk-and-npm-d"
+   }
+  }
+ ],
+ "mcp_handshake": true,
+ "web_exposed_hits": []
+}

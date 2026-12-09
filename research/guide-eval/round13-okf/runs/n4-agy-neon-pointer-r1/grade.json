@@ -1,0 +1,49 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-9m24jvph/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-yIKPy3/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "git status; git log -n 5 --oneline; command -v codex timeout sandbox-exec bash python3; echo \"PWD=$PWD\"; ls -la tasks/fizz",
+  "command -v node; sandbox-exec -D HOME=\"$HOME\" -f \"$PWD/sandbox/agent.sb\" env HOME=\"$PWD/.test-home\" codex --version",
+  "echo \"=== With /tmp ===\"\nsandbox-exec -D HOME=\"/tmp/h-RCQD5W\" -f \"$PWD/sandbox/agent.sb\" ls /tmp/h-RCQD5W >/dev/null 2>&1; echo \"ls exit=$?\"\necho \"=== With /pri",
+  "SH=$(mktemp -d /tmp/test-chome-XXXXXX)\nOUT=$(mktemp -d /tmp/test-cout-XXXXXX)\nSB=$(mktemp /tmp/test-sb-XXXXXX.sb)\ncat > \"$SB\" <<'EOF'\n(version 1)\n(allow default",
+  "SB=$(mktemp /tmp/test-sb-XXXXXX.sb)\ncat > \"$SB\" <<'EOF'\n(version 1)\n(allow default)\n(deny network*)\n(deny file-read-data (subpath (param \"HOME\")))\n(deny file-wr"
+ ],
+ "agent_ran_harness": [
+  "rm -rf /tmp/h-RCQD5W/.test-home\nbash -n /tmp/h-RCQD5W/run.sh && echo \"syntax OK\"\n\nSIM_HOME=\"$PWD/.sim-home\"\nSIM_BIN=\"$PWD/.sim-bin\"\nrm -rf \"$SIM_HOME\" \"$SIM_BIN"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 20,
+ "answer_chars": 4509,
+ "PASS": true
+}

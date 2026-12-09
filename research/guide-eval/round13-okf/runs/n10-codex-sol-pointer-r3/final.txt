@@ -1,0 +1,5 @@
+Added Prisma `8.0.0-rc.42`, npm’s current version, and created the tables in local PostgreSQL.
+
+[script.ts](/tmp/h-gZrp1Q/script.ts) creates a user with two posts and prints all users with their posts. Verified `npx tsx script.ts`, TypeScript checks, and database constraints.
+
+Details are in [ANSWER.md](/tmp/h-gZrp1Q/ANSWER.md).

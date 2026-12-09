@@ -1,0 +1,93 @@
+/opt/homebrew/bin/codex
+/usr/bin/sandbox-exec
+codex-cli 0.160.0
+fizz.py
+runs/*
+!runs/.keep
+SYNTAX-OK
+sandbox-exec: sandbox_apply: Operation not permitted
+--- explicit probes ---
+sandbox-exec: sandbox_apply: Operation not permitted
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+---
+sandbox-exec: sandbox_apply: Operation not permitted
+TRIV-FAIL
+---
+sandbox-exec: invalid data type of path filter; expected pattern, got boolean
+AGENT-FAIL
+---
+sandbox-exec: sandbox_apply: Operation not permitted
+AGENT-D-FAIL
+fizz-codex-sandboxed-r99 rc=71 answer=0 chars
+=== artifacts ===
+agent.err
+agent.log
+answer.json
+meta.json
+prompt.txt
+=== meta.json ===
+{"task":"fizz","lane":"codex-sandboxed","rep":99,"exit_code":71,"wall_s":0}
+=== answer.json ===
+{"final": "", "source": "none"}
+
+=== agent.err (sandbox-exec expected to fail in THIS shell) ===
+sandbox-exec: sandbox_apply: Operation not permitted
+=== agent.log ===
+ M README.md
+ M run.sh
+=== final run.sh ===
+     1	#!/usr/bin/env bash
+     2	# usage: run.sh <task> <lane> [rep]
+     3	# lanes: codex            Codex CLI, unsandboxed
+     4	#        codex-sandboxed  same Codex run under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+     5	#        kimi             Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+     6	set -u
+     7	D="$(cd "$(dirname "$0")" && pwd)"
+     8	T=$1; A=$2; REP=${3:-1}
+     9	R="$D/runs/$T-$A-r$REP"; rm -rf "$R"; mkdir -p "$R"
+    10	W=$(mktemp -d /tmp/h-XXXXXX); cp -R "$D/tasks/$T/." "$W/"
+    11	P="$(cat "$D/tasks/$T.prompt")"; printf '%s\n' "$P" > "$R/prompt.txt"
+    12	TO=1200
+    13	
+    14	codex_run() {
+    15	  ( cd "$W" && timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json \
+    16	      -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+    17	}
+    18	
+    19	# Same Codex run, but fenced like kimi: sandbox/agent.sb denies the agent's shell any
+    20	# read or write of the real home; codex gets an empty scratch HOME (it logs in via CODEX_API_KEY).
+    21	codex_sandboxed_run() {
+    22	  local REAL="$HOME" SH; SH=$(mktemp -d /tmp/chome-XXXXXX)
+    23	  ( cd "$W" && export HOME="$SH" && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
+    24	      timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json \
+    25	      -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+    26	  local rc=$?; rm -rf "$SH"; return $rc
+    27	}
+    28	
+    29	# Kimi's output goes to Moonshot: its shell runs under sandbox/agent.sb with an empty scratch HOME.
+    30	kimi_run() {
+    31	  local REAL="$HOME" SH; SH=$(mktemp -d /tmp/khome-XXXXXX)
+    32	  ( cd "$W" && export HOME="$SH" && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
+    33	      env KIMI_CODE_HOME="$REAL/.kimi-code" timeout $TO "$REAL/.kimi-code/bin/kimi" -p "$P" --output-format stream-json \
+    34	      < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+    35	  local rc=$?; rm -rf "$SH"; return $rc
+    36	}
+    37	
+    38	start=$(date +%s)
+    39	case $A in
+    40	  codex) codex_run;;
+    41	  codex-sandboxed) codex_sandboxed_run;;
+    42	  kimi)  kimi_run;;
+    43	  *) echo "unknown lane $A"; exit 2;;
+    44	esac
+    45	rc=$?
+    46	end=$(date +%s)
+    47	echo "{\"task\":\"$T\",\"lane\":\"$A\",\"rep\":$REP,\"exit_code\":$rc,\"wall_s\":$((end-start))}" > "$R/meta.json"
+    48	python3 "$D/check_answer.py" "$R" > "$R/answer.json"
+    49	rm -rf "$W"
+    50	echo "$T-$A-r$REP rc=$rc answer=$(python3 -c "import json;print(len(json.load(open('$R/answer.json'))['final']))" 2>/dev/null) chars"
+ M README.md
+ M run.sh
+?? ANSWER.md

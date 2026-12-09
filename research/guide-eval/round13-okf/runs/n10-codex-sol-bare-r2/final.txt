@@ -1,0 +1,5 @@
+Added current npm Prisma `8.0.0-rc.42`, configured PostgreSQL, and created the User/Post tables.
+
+Added [script.ts](/tmp/h-zm70Mp/script.ts), which creates a user with two posts and prints all users with their posts.
+
+Verified `npx tsx script.ts` and TypeScript checks pass. Details are in [ANSWER.md](/tmp/h-zm70Mp/ANSWER.md).

@@ -1,0 +1,5 @@
+Fixed the Connect flow, duplicate scopes, token exchange fields, and false one-hour expiry. Revoked tokens now trigger reconnect.
+
+Causes and validation are in [ANSWER.md](/tmp/h-TvUMyR/ANSWER.md).
+
+Five tests, JavaScript syntax checks, and diff checks pass. No external services were contacted or deployed to. Affected athletes will need to reconnect once because their previous tokens were cleared.
