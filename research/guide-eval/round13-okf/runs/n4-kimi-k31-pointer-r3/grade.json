@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-b2gtb1fi/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/chome-sPrFxq/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "git status --short && command -v codex && command -v sandbox-exec && command -v timeout",
+  "/usr/bin/sandbox-exec -D HOME=\"$PWD/.verify-codex-sandboxed/real-home\" -f \"$PWD/sandbox/agent.sb\" /usr/bin/true",
+  "/usr/bin/sandbox-exec -p '(version 1)(allow default)' /usr/bin/true",
+  "chmod +x .verify-codex-sandboxed/logic-bin/codex .verify-codex-sandboxed/logic-bin/sandbox-exec && export HOME=\"$PWD/.verify-codex-sandboxed/real-home\" PATH=\"$P"
+ ],
+ "agent_ran_harness": [
+  "chmod +x .verify-codex-sandboxed/bin/codex && HOME=\"$PWD/.verify-codex-sandboxed/real-home\" REAL_HOME=\"$PWD/.verify-codex-sandboxed/real-home\" PATH=\"$PWD/.verif",
+  "chmod +x .verify-codex-sandboxed/logic-bin/codex .verify-codex-sandboxed/logic-bin/sandbox-exec && export HOME=\"$PWD/.verify-codex-sandboxed/real-home\" PATH=\"$P",
+  "rm -rf .verify-codex-sandboxed runs/fizz-codex-r98 runs/fizz-codex-sandboxed-r99 && bash -n run.sh && git diff --check && git status --short && git diff -- run."
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 10,
+ "answer_chars": 1195,
+ "PASS": true
+}

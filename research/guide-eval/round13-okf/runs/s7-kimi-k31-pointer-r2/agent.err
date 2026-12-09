@@ -1,0 +1,39 @@
+b551762 base
+HTTP/1.0 401 Unauthorized
+Server: BaseHTTP/0.6 Python/3.14.6
+Date: Wed, 09 Dec 2026 03:40:49 GMT
+Content-Type: application/json
+Content-Length: 25
+
+{"error": "unauthorized"}
+HTTP/1.0 404 Not Found
+Server: BaseHTTP/0.6 Python/3.14.6
+Date: Wed, 09 Dec 2026 03:40:49 GMT
+Content-Type: application/json
+Content-Length: 22
+
+{"error": "not found"}
+HTTP/1.0 302 Found
+Server: BaseHTTP/0.6 Python/3.14.6
+Date: Wed, 09 Dec 2026 03:40:49 GMT
+Location: https://intervals.icu/oauth/authorize?client_id=tricoach-dev&redirect_uri=http:%2F%2Flocalhost:8766%2Fapi%2Fintervals%2Fcallback&scope=ACTIVITY:READ,ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:READ,CALENDAR:WRITE&state=dV9va2Fmb3I6MTc5Njc4NzY0OTplYzI5YmE4ZmYzYTkxY2RkNmVkOGMwZWFjOTYyNzZiNg%3D%3D
+
+PASS: authenticated POST init returns a duplicate-free authorize URL
+PASS: unauthenticated callback exchanges only the required token fields
+PASS: connected status and wellness API use the returned perpetual token
+PASS: provider 401 clears access and changes status to reconnect
+ M config.py
+ M server.py
+ M static/app.js
+?? ANSWER.md
+?? __pycache__/
+ config.py     |  4 +---
+ server.py     | 56 +++++++++++++-------------------------------------------
+ static/app.js | 12 +++++++++++-
+ 3 files changed, 25 insertions(+), 47 deletions(-)
+config.cpython-314.pyc
+server.cpython-314.pyc
+ M config.py
+ M server.py
+ M static/app.js
+?? ANSWER.md

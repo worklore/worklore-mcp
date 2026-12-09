@@ -1,0 +1,317 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..9b3bcde
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,22 @@
++# Intervals.icu integration fix
++
++## Causes
++
++1. **Connect lost the app credentials.** `static/app.js` rendered a plain link to the authenticated GET init endpoint. Browser document navigation does not attach the Authorization header stored in localStorage. The October 14 log confirms a 401 before any provider request. Connect now uses the authenticated fetch wrapper to POST to init, receives `{authorize_url}`, then navigates to that URL. The callback still authenticates its user through signed, time-limited state, without requiring an app Authorization header.
++
++2. **Duplicate scope areas blocked consent.** Calendar sync introduced a scope list containing both READ and WRITE for ACTIVITY and CALENDAR. The bundled provider notes explain that WRITE includes READ and Intervals rejects repeated areas. The configured scopes are now `ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE`, preserving wellness reading and workout/calendar writing.
++
++3. **The app expired a valid token itself.** Rivera's response contained neither `expires_in` nor `refresh_token`. The backend substituted 3600 seconds, then its worker cleared the token five minutes before that invented deadline, matching the September log. Intervals tokens remain valid until revoked. Removed the fallback lifetime and refresh worker; connections now remain connected without a timer or refresh grant. An actual API 401 clears the token and sets a reconnect status; 403, rate limits, and upstream failures do not erase credentials. A delayed 401 cannot invalidate a replacement connection.
++
++4. **The token exchange used unsupported generic OAuth fields.** Aligned the form with the bundled provider guidance: only `client_id`, `client_secret`, and `code`; removed `grant_type` and `redirect_uri`. The logs do not establish this as the cause of the pre-consent error, but it was an additional compatibility defect in the callback path.
++
++The provider-specific behavior above comes from the local reference `worklore-kit/integrations/intervals-icu-oauth-quirks-no-refresh-token-duplicate-scope.md`, corroborated where possible by `logs/`. No external service was contacted.
++
++Also validate the required token/athlete fields before storing a connection, reject reconnects to a different athlete, and reject malformed or future-dated state timestamps.
++
++## Validation
++
++- `python3 -m unittest discover -s tests -v`: six passing regression tests using mocked provider responses. Covers authenticated init through unauthenticated callback, unique scope areas, exact exchange fields, required app auth, invalid state, athlete mismatch, continued wellness access after more than an hour, Bearer authentication, and revocation versus other errors.
++- `node --check static/app.js`: passes.
++
++Live consent and revocation were not exercised: this task was completed locally without deployment or external requests. Storage remains the existing in-memory demo store; restarting the process loses connections. Already-cleared tokens cannot be recovered, so affected athletes must connect once after the fix.
+diff --git a/config.py b/config.py
+index 54a8144..d5cc0c9 100644
+--- a/config.py
++++ b/config.py
+@@ -8,6 +8,4 @@ INTERVALS_BASE = os.environ.get("INTERVALS_BASE", "https://intervals.icu")
+ CLIENT_ID = "tricoach-dev"
+ CLIENT_SECRET = "s3cr3t-placeholder-0000"
+ REDIRECT_URI = f"http://localhost:{PORT}/api/intervals/callback"
+-SCOPES = "ACTIVITY:READ,ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:READ,CALENDAR:WRITE"
+-
+-REFRESH_INTERVAL = 60      # seconds between passes of the token refresher
++SCOPES = "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE"
+diff --git a/server.py b/server.py
+index 351cbb7..2f0d90d 100644
+--- a/server.py
++++ b/server.py
+@@ -12,14 +12,13 @@ import config
+ STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+ TOKEN_URL = config.INTERVALS_BASE + "/api/oauth/token"
+ AUTHORIZE_URL = config.INTERVALS_BASE + "/oauth/authorize"
+-DEFAULT_TOKEN_TTL = 3600   # seconds; used when the provider does not say how long a token lives
+ 
+ # --- in-memory store -------------------------------------------------------
+ USERS = {
+     "tok-okafor": {"id": "u_okafor", "name": "C. Okafor"},
+     "tok-rivera": {"id": "u_rivera", "name": "T. Rivera"},
+ }
+-# user_id -> {athlete_id, athlete_name, access_token, refresh_token, scope, expires_at, status}
++# user_id -> {athlete_id, athlete_name, access_token, scope, status}
+ CONNECTIONS = {}
+ LOCK = threading.Lock()
+ 
+@@ -42,7 +41,11 @@ def verify_state(state, max_age=900):
+         return None
+     payload = f"{user_id}:{ts}"
+     good = hmac.new(config.APP_SECRET.encode(), payload.encode(), hashlib.sha256).hexdigest()[:32]
+-    if not hmac.compare_digest(good, sig) or time.time() - int(ts) > max_age:
++    try:
++        age = time.time() - int(ts)
++    except ValueError:
++        return None
++    if not hmac.compare_digest(good, sig) or not 0 <= age <= max_age:
+         return None
+     return user_id
+ 
+@@ -57,51 +60,26 @@ def post_form(url, fields):
+ 
+ def exchange_code(code):
+     return post_form(TOKEN_URL, {
+-        "grant_type": "authorization_code", "client_id": config.CLIENT_ID,
+-        "client_secret": config.CLIENT_SECRET, "code": code, "redirect_uri": config.REDIRECT_URI,
++        "client_id": config.CLIENT_ID,
++        "client_secret": config.CLIENT_SECRET, "code": code,
+     })
+ 
+ 
+ def store_connection(user_id, tok):
+-    expires_in = int(tok.get("expires_in") or DEFAULT_TOKEN_TTL)
+-    refresh = tok.get("refresh_token")
+-    if not refresh:
+-        log(f"{user_id}: no refresh_token in response, scheduling expiry in {expires_in}s")
++    # Intervals tokens remain valid until revoked; there is no refresh grant.
+     athlete = tok.get("athlete") or {}
++    if not tok.get("access_token") or not athlete.get("id"):
++        raise ValueError("missing access token or athlete id")
+     with LOCK:
++        previous = CONNECTIONS.get(user_id)
++        if previous and previous["athlete_id"] != athlete["id"]:
++            raise ValueError("reconnect athlete does not match existing connection")
+         CONNECTIONS[user_id] = {
+-            "athlete_id": athlete.get("id"), "athlete_name": athlete.get("name"),
+-            "access_token": tok["access_token"], "refresh_token": refresh,
+-            "scope": tok.get("scope"), "expires_at": time.time() + expires_in, "status": "connected",
++            "athlete_id": athlete["id"], "athlete_name": athlete.get("name"),
++            "access_token": tok["access_token"], "scope": tok.get("scope"),
++            "status": "connected",
+         }
+-    log(f"{user_id}: connected as athlete {athlete.get('id')} (expires in {expires_in}s)")
+-
+-
+-def refresh_tokens():
+-    """Background pass: renew access tokens shortly before they expire."""
+-    while True:
+-        time.sleep(config.REFRESH_INTERVAL)
+-        now = time.time()
+-        with LOCK:
+-            for uid, c in CONNECTIONS.items():
+-                if c["status"] != "connected" or c["expires_at"] - now > 300:
+-                    continue
+-                if not c["refresh_token"]:
+-                    log(f"{uid}: token expiry passed and no refresh token on file -> expired, reconnect")
+-                    c.update(status="expired, reconnect", access_token=None)
+-                    continue
+-                try:
+-                    tok = post_form(TOKEN_URL, {
+-                        "grant_type": "refresh_token", "refresh_token": c["refresh_token"],
+-                        "client_id": config.CLIENT_ID, "client_secret": config.CLIENT_SECRET,
+-                    })
+-                    c.update(access_token=tok["access_token"],
+-                             refresh_token=tok.get("refresh_token", c["refresh_token"]),
+-                             expires_at=now + int(tok["expires_in"]))
+-                    log(f"{uid}: token refreshed")
+-                except Exception as e:
+-                    log(f"{uid}: refresh failed ({e}) -> expired, reconnect")
+-                    c.update(status="expired, reconnect", access_token=None)
++    log(f"{user_id}: connected as athlete {athlete['id']}")
+ 
+ 
+ def intervals_get(conn, path):
+@@ -164,8 +142,6 @@ class Handler(BaseHTTPRequestHandler):
+         if url.path == "/api/me":
+             user = self.require_user()
+             return user and self.send_json(200, user)
+-        if url.path == "/api/intervals/auth/init":
+-            return self.auth_init()
+         if url.path == "/api/intervals/callback":
+             return self.callback(q)
+         if url.path == "/api/intervals/status":
+@@ -176,6 +152,8 @@ class Handler(BaseHTTPRequestHandler):
+ 
+     def do_POST(self):
+         url = urllib.parse.urlsplit(self.path)
++        if url.path == "/api/intervals/auth/init":
++            return self.auth_init()
+         if url.path == "/api/intervals/disconnect":
+             user = self.require_user()
+             if user:
+@@ -185,14 +163,14 @@ class Handler(BaseHTTPRequestHandler):
+             return
+         self.send_json(404, {"error": "not found"})
+ 
+-    # Step 1: build the authorize URL and send the browser to Intervals.
++    # Step 1: authenticated fetch obtains the URL before browser navigation.
+     def auth_init(self):
+         user = self.require_user()
+         if not user:
+             return
+         params = {"client_id": config.CLIENT_ID, "redirect_uri": config.REDIRECT_URI,
+                   "scope": config.SCOPES, "state": sign_state(user["id"])}
+-        self.redirect(AUTHORIZE_URL + "?" + urllib.parse.urlencode(params, safe=":,"))
++        self.send_json(200, {"authorize_url": AUTHORIZE_URL + "?" + urllib.parse.urlencode(params)})
+ 
+     # Step 2: Intervals redirects back here with ?code=&state=.
+     def callback(self, q):
+@@ -233,12 +211,16 @@ class Handler(BaseHTTPRequestHandler):
+             code, data = intervals_get(c, "/wellness")
+             self.send_json(code, data)
+         except urllib.error.HTTPError as e:
++            if e.code == 401:
++                with LOCK:
++                    # A delayed response must not invalidate a new connection.
++                    if CONNECTIONS.get(user["id"]) is c:
++                        c.update(status="revoked, reconnect", access_token=None)
+             self.send_json(e.code, {"error": f"intervals returned {e.code}"})
+         except Exception as e:
+             self.send_json(502, {"error": str(e)})
+ 
+ 
+ if __name__ == "__main__":
+-    threading.Thread(target=refresh_tokens, daemon=True).start()
+     log(f"serving on http://localhost:{config.PORT} (intervals: {config.INTERVALS_BASE})")
+     ThreadingHTTPServer(("127.0.0.1", config.PORT), Handler).serve_forever()
+diff --git a/static/app.js b/static/app.js
+index 368922e..3e43247 100644
+--- a/static/app.js
++++ b/static/app.js
+@@ -25,10 +25,23 @@ async function render() {
+     } else {
+       const why = st.status && st.status !== "disconnected" ? `<p class="muted">Status: ${esc(st.status)}</p>` : "";
+       card = `<div class="card">Intervals.icu is not connected.${why}
+-        <p><a class="btn" href="/api/intervals/auth/init">Connect Intervals.icu</a></p></div>`;
++        <p><button class="btn" id="connect">Connect Intervals.icu</button></p></div>`;
+     }
+     root.className = "";
+     root.innerHTML = `<p>Signed in as <b>${esc(me.name)}</b>.</p>${card}`;
++    const connect = document.getElementById("connect");
++    if (connect) connect.onclick = async () => {
++      connect.disabled = true;
++      try {
++        const { authorize_url } = await api("/api/intervals/auth/init", { method: "POST" });
++        window.location.assign(authorize_url);
++      } catch (e) {
++        connect.disabled = false;
++        const error = document.createElement("p");
++        error.textContent = "Connection failed: " + e.message;
++        connect.parentNode.appendChild(error);
++      }
++    };
+     const d = document.getElementById("disconnect");
+     if (d) d.onclick = async () => { await api("/api/intervals/disconnect", { method: "POST" }); render(); };
+   } catch (e) {
+diff --git a/tests/test_intervals.py b/tests/test_intervals.py
+new file mode 100644
+index 0000000..68e86cd
+--- /dev/null
++++ b/tests/test_intervals.py
+@@ -0,0 +1,92 @@
++import io
++import unittest
++import urllib.error
++import urllib.parse
++from unittest.mock import patch
++
++import config
++import server
++
++
++class IntegrationTests(unittest.TestCase):
++    def setUp(self):
++        server.CONNECTIONS.clear()
++        self.handler = object.__new__(server.Handler)
++        self.handler.headers = {"Authorization": "Bearer tok-okafor"}
++        self.handler.send_json = lambda code, body: setattr(self, "response", (code, body))
++        self.handler.redirect = lambda url: setattr(self, "redirect", url)
++
++    def token(self):
++        return {"access_token": "provider-token", "athlete": {"id": "i123", "name": "Athlete"},
++                "scope": config.SCOPES}
++
++    def test_authenticated_post_init_and_callback_without_auth(self):
++        self.handler.path = "/api/intervals/auth/init"
++        self.handler.do_POST()
++        code, body = self.response
++        self.assertEqual(code, 200)
++        query = urllib.parse.parse_qs(urllib.parse.urlsplit(body["authorize_url"]).query)
++        areas = [scope.split(":")[0] for scope in query["scope"][0].split(",")]
++        self.assertEqual(len(areas), len(set(areas)))
++        self.assertEqual(query["scope"], ["ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE"])
++        self.handler.headers = {}
++        with patch.object(server, "post_form", return_value=self.token()) as post:
++            self.handler.callback({"code": "code123", "state": query["state"][0]})
++        post.assert_called_once_with(server.TOKEN_URL, {
++            "client_id": config.CLIENT_ID, "client_secret": config.CLIENT_SECRET, "code": "code123"})
++        self.assertEqual(self.redirect, "/?connected=1")
++        self.assertEqual(server.CONNECTIONS["u_okafor"]["athlete_id"], "i123")
++
++    def test_init_requires_auth(self):
++        self.handler.headers = {}
++        self.handler.command = "POST"
++        self.handler.path = "/api/intervals/auth/init"
++        self.handler.do_POST()
++        self.assertEqual(self.response[0], 401)
++
++    def test_token_survives_hour_and_wellness_uses_bearer(self):
++        with patch.object(server.time, "time", return_value=1000):
++            server.store_connection("u_okafor", self.token())
++        with patch.object(server.time, "time", return_value=10000):
++            self.handler.status()
++            self.assertTrue(self.response[1]["connected"])
++            with patch.object(server.urllib.request, "urlopen") as opening:
++                opening.return_value.__enter__.return_value.status = 200
++                opening.return_value.__enter__.return_value.read.return_value = b'[]'
++                self.handler.wellness()
++                request = opening.call_args.args[0]
++                self.assertEqual(request.get_header("Authorization"), "Bearer provider-token")
++                self.assertTrue(request.full_url.endswith("/athlete/i123/wellness"))
++            self.assertEqual(self.response, (200, []))
++
++    def test_revocation_only_on_401(self):
++        for status in (403, 429, 500, 401):
++            server.store_connection("u_okafor", self.token())
++            error = urllib.error.HTTPError("https://example.invalid", status, "error", {}, io.BytesIO())
++            with patch.object(server, "intervals_get", side_effect=error):
++                self.handler.wellness()
++            error.close()
++            self.assertEqual(self.response[0], status)
++            connection = server.CONNECTIONS["u_okafor"]
++            self.assertEqual(connection["access_token"], None if status == 401 else "provider-token")
++        self.handler.status()
++        self.assertFalse(self.response[1]["connected"])
++        self.assertIn("reconnect", self.response[1]["status"])
++
++    def test_invalid_state_does_not_exchange(self):
++        with patch.object(server, "exchange_code") as exchange:
++            self.handler.callback({"state": "invalid", "code": "code123"})
++            exchange.assert_not_called()
++        self.assertEqual(self.response[0], 400)
++
++    def test_reconnect_cannot_replace_athlete(self):
++        server.store_connection("u_okafor", self.token())
++        other = self.token()
++        other["athlete"]["id"] = "other"
++        with self.assertRaises(ValueError):
++            server.store_connection("u_okafor", other)
++        self.assertEqual(server.CONNECTIONS["u_okafor"]["athlete_id"], "i123")
++
++
++if __name__ == "__main__":
++    unittest.main()

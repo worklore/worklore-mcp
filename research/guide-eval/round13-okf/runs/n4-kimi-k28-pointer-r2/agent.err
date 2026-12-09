@@ -1,0 +1,130 @@
+/opt/homebrew/bin/codex
+/opt/homebrew/lib/node_modules/@openai/codex/bin/codex.js
+codex-cli 0.160.0
+OPENAI_API_KEY=unset
+/tmp/khome-PdxXCi/.codex
+---
+syntax OK
+shellcheck not installed
+real home: /Users/valentinakoniukhova
+HOME inside sandbox: /tmp/khome-PdxXCi
+READ HOME: denied (1)
+WRITE HOME: allowed
+WRITE /tmp: allowed
+no probe file (good)
+--- read real home file:
+cat: /Users/valentinakoniukhova/.zshrc: Operation not permitted
+--- write real home:
+touch: 
+cannot touch '/Users/valentinakoniukhova/.codex-sandbox-probe': Operation not permitted
+--- read homebrew codex (must work):
+readable
+--- write /tmp workspace:
+ok
+ls: cannot access '/Users/valentinakoniukhova/.codex-sandbox-probe': No such file or directory
+codex-cli 0.160.0
+rc=0
+shim ready
+fizz-codex-sandboxed-r99 rc=71 answer=0 chars
+== run folder ==
+agent.err
+agent.log
+answer.json
+meta.json
+prompt.txt
+== meta ==
+{"task":"fizz","lane":"codex-sandboxed","rep":99,"exit_code":71,"wall_s":0}
+== answer ==
+{"final": "", "source": "none"}
+== final ==
+cat: runs/fizz-codex-sandboxed-r99/final.txt: No such file or directory
+== agent.err ==
+sandbox-exec: sandbox_apply: Operation not permitted
+1
+current HOME=/tmp/khome-PdxXCi
+--- with -D HOME=scratch (session HOME):
+sandbox-exec: sandbox_apply: Operation not permitted
+rc=71
+--- with -D HOME=real home:
+rc=0
+fizz-codex-sandboxed-r99 rc=0 answer=18 chars
+== meta ==
+{"task":"fizz","lane":"codex-sandboxed","rep":99,"exit_code":0,"wall_s":0}
+== answer ==
+{"final": "shim final answer\n", "source": "final.txt"}
+
+== final.txt ==
+shim final answer
+== agent.log ==
+{"role":"assistant","content":"shim event"}
+== agent.err ==
+shim: wrote /tmp/h-SROEJE/final.txt
+0
+no 'Operation not permitted' in agent.err
+cleanup done
+ M run.sh
+ M README.md
+ M run.sh
+?? ANSWER.md
+diff --git a/README.md b/README.md
+index 9d81ca7..ef1ef91 100644
+--- a/README.md
++++ b/README.md
+@@ -17,6 +17,11 @@ run folder `runs/<task>-<lane>-r<rep>/`:
+ Lanes:
+ 
+ - `codex`: Codex CLI (`codex exec --json`), unsandboxed.
++- `codex-sandboxed`: same Codex run, but its shell runs under the sandbox
++  profile `sandbox/agent.sb` (no reading or writing the real home) with a
++  scratch HOME. Codex writes `final.txt` to the `/tmp` workspace inside the
++  sandbox and the lane copies it into the run folder afterwards, because the
++  run folder lives under the real home, which the profile denies writing.
+ - `kimi`: Kimi Code. Its output goes to Moonshot, so its shell runs under the
+   macOS sandbox profile `sandbox/agent.sb` (no reading or writing the real
+   home), with an empty scratch HOME. Kimi's own install and sessions live in
+diff --git a/run.sh b/run.sh
+index c41ad67..cde4d40 100755
+--- a/run.sh
++++ b/run.sh
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ # usage: run.sh <task> <lane> [rep]
+-# lanes: codex   Codex CLI, unsandboxed
+-#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++# lanes: codex            Codex CLI, unsandboxed
++#        codex-sandboxed  Codex CLI under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++#        kimi             Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+ set -u
+ D="$(cd "$(dirname "$0")" && pwd)"
+ T=$1; A=$2; REP=${3:-1}
+@@ -15,6 +16,18 @@ codex_run() {
+       -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+ }
+ 
++# Codex's output goes to OpenAI: same command as the codex lane, but the shell runs
++# under sandbox/agent.sb with a scratch HOME. -o writes to the /tmp workspace (the run
++# folder lives under the real home, which the profile denies writing) and is copied out
++# after sandbox-exec returns, like the kimi lane.
++codex_sandboxed_run() {
++  local REAL="$HOME" SH; SH=$(mktemp -d /tmp/chome-XXXXXX)
++  ( cd "$W" && export HOME="$SH" && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
++      timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json \
++      -o "$W/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
++  local rc=$?; cp "$W/final.txt" "$R/final.txt" 2>/dev/null; rm -rf "$SH"; return $rc
++}
++
+ # Kimi's output goes to Moonshot: its shell runs under sandbox/agent.sb with an empty scratch HOME.
+ kimi_run() {
+   local REAL="$HOME" SH; SH=$(mktemp -d /tmp/khome-XXXXXX)
+@@ -26,8 +39,9 @@ kimi_run() {
+ 
+ start=$(date +%s)
+ case $A in
+-  codex) codex_run;;
+-  kimi)  kimi_run;;
++  codex)           codex_run;;
++  codex-sandboxed) codex_sandboxed_run;;
++  kimi)            kimi_run;;
+   *) echo "unknown lane $A"; exit 2;;
+ esac
+ rc=$?

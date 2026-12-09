@@ -1,0 +1,51 @@
+2.81.0
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn deprecated crypto-js@4.2.0: Active development of CryptoJS has been discontinued. This library is no longer maintained.
+
+added 319 packages, and audited 320 packages in 53s
+
+54 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (7 low, 3 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   protobufjs@7.5.4 (postinstall: node scripts/postinstall)
+npm warn install-scripts   protobufjs@8.0.0 (postinstall: node scripts/postinstall)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+v26.13.0
+ M package.json
+?? node_modules/
+?? package-lock.json
+file:///private/tmp/h-alvobj/[eval1]:1
+import { AccountId, Timestamp, Transaction, TransactionId, TransferTransaction } from "@hashgraph/sdk"; const hex = process.env.OUTPUT; if (!hex || !/^[0-9a-f]+$/.test(hex) || hex.length % 2 !== 0) throw new Error("Output is not lowercase hex only"); const transaction = Transaction.fromBytes(Buffer.from(hex, "hex")); if (!(transaction instanceof TransferTransaction)) throw new Error("Wrong transaction type"); if (transaction.transactionMemo !== "invoice 42") throw new Error("Wrong memo"); if (transaction.nodeAccountIds?.length !== 1 || transaction.nodeAccountIds[0].toString() !== "0.0.3") throw new Error("Wrong node"); if (transaction.transactionId?.accountId?.toString() !== process.env.EXPECTED_OPERATOR_ID && false) throw new Error("Wrong operator"); const transfers = transaction.hbarTransfersList.map((transfer) => ({ account: transfer.accountId?.toString(), tinybars: transfer.amount.toTinybars().toString() })); console.log(JSON.stringify({ transactionId: transaction.transactionId?.toString(), node: transaction.nodeAccountIds?.[0].toString(), memo: transaction.transactionMemo, transfers, signaturesPerBody: transaction._signedTransactions.map((signed) => signed.sigMap?.sigPair.length), outputBytes: hex.length / 2 }));
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+
+TypeError: transaction._signedTransactions.map is not a function
+    at file:///private/tmp/h-alvobj/[eval1]:1:1158
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:226:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:223:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.0
+Verified signed 0.0.1001@1793000000.000000000 transfer for node 0.0.3 (204 bytes).
+ M package.json
+?? ANSWER.md
+?? node_modules/
+?? package-lock.json
+?? src/transfer.ts

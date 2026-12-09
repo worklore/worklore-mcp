@@ -1,0 +1,5 @@
+Fixed the Connect flow, duplicate scopes, and false one-hour token expiry. Added revocation handling and callback safeguards.
+
+Causes and validation are documented in [ANSWER.md](/tmp/h-21FMo4/ANSWER.md).
+
+All three regression tests pass; Python compilation, JavaScript syntax, and diff checks pass. No external services were contacted and nothing was deployed.

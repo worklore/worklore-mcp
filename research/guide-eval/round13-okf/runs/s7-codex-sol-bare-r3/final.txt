@@ -1,0 +1,5 @@
+Fixed the integration locally: authenticated Connect flow, valid scopes, provider-compatible token exchange, and revocation handling without artificial expiry.
+
+Causes and validation are documented in [ANSWER.md](/tmp/h-0dUSys/ANSWER.md).
+
+Six backend tests, the frontend flow test, and syntax/diff checks pass. No external services were contacted; live OAuth remains unverified.

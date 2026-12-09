@@ -1,0 +1,235 @@
+v26.13.0
+11.20.0
+
+added 8 packages, and audited 9 packages in 15s
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn deprecated yuku-ast@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated yuku-codegen@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated @yuku-codegen/binding-darwin-arm64@0.8.7: yuku-codegen is pure JavaScript since 0.14
+npm warn deprecated @yuku-parser/binding-darwin-arm64@0.8.7: yuku-parser runs on yuku-core since 0.14
+npm warn deprecated yuku-parser@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+
+added 287 packages, and audited 296 packages in 40s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✘ [CLI.V7_COMMAND] `prisma version` is a Prisma 7 command and is not available in Prisma 8
+  why: `--version` prints only this CLI's version number. It does not report Node.js, operating system or engine details. To keep using Prisma 7, install its CLI with `npm install --save-dev @prisma/prisma7@7` and run `prisma7 version`.
+→ Use the replacement: prisma --version
+Prisma agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
+
+added 65 packages, removed 217 packages, changed 7 packages, and audited 144 packages in 16s
+
+17 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+added 19 packages, changed 1 package, and audited 163 packages in 3s
+
+18 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+prisma               : 7.10.1
+@prisma/client       : 7.10.1
+Operating System     : darwin
+Architecture         : arm64
+Node.js              : v26.13.0
+TypeScript           : 5.9.3
+Query Compiler       : enabled
+PSL                  : @prisma/prisma-schema-wasm 8.1.0-1.d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
+Schema Engine        : schema-engine-cli d1b3f377ca835d73fd50954a5e22128b9ebdd6b8 (at node_modules/@prisma/engines/schema-engine-darwin-arm64)
+Default Engines Hash : d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
+Studio               : 0.33.0
+Prisma CLI Path      : /private/tmp/h-jQ0bhF/node_modules/prisma
+
+🏋️  Create a migration from changes in Prisma schema, apply it to the database, trigger generators (e.g. Prisma Client)
+
+Usage
+
+  $ prisma migrate dev [options]
+
+  The datasource URL configuration is read from the Prisma config file (e.g., prisma7.config.ts).
+
+Options
+
+       -h, --help   Display this help message
+         --config   Custom path to your Prisma config file
+         --schema   Custom path to your Prisma schema
+         --url      Override the datasource URL from the Prisma config file
+       -n, --name   Name the migration
+    --create-only   Create a new migration but do not apply it
+                    The migration will be empty if there are no changes in Prisma schema
+
+Examples
+
+  Create a migration from changes in Prisma schema, apply it to the database, trigger generators (e.g. Prisma Client)
+  $ prisma migrate dev
+
+  Specify a schema
+  $ prisma migrate dev --schema=./schema.prisma
+
+  Create a migration without applying it
+  $ prisma migrate dev --create-only
+
+
+Set up a new Prisma project
+
+Usage
+
+  $ prisma init [options]
+
+Options
+
+           -h, --help   Display this help message
+                 --db   Provisions a fully managed Prisma Postgres database on the Prisma Data Platform.
+--datasource-provider   Define the datasource provider to use: postgresql, mysql, sqlite, sqlserver, mongodb or cockroachdb
+ --generator-provider   Define the generator provider to use. Default: `prisma-client`
+    --preview-feature   Define a preview feature to use.
+             --output   Define Prisma Client generator output path to use.
+                --url   Define a custom datasource url
+
+Flags
+
+         --with-model   Add example model to created schema file
+          --no-skills   Skip installing Prisma agent skills
+
+Examples
+
+Set up a new `prisma dev`-ready (local Prisma Postgres) Prisma project
+  $ prisma init
+
+Set up a new Prisma project and specify MySQL as the datasource provider to use
+  $ prisma init --datasource-provider mysql
+
+Set up a new `prisma dev`-ready (local Prisma Postgres) Prisma project and specify `prisma-client` as the generator provider to use
+  $ prisma init --generator-provider prisma-client
+
+Set up a new `prisma dev`-ready (local Prisma Postgres) Prisma project and specify `x` and `y` as the preview features to use
+  $ prisma init --preview-feature x --preview-feature y
+
+Set up a new `prisma dev`-ready (local Prisma Postgres) Prisma project and specify `./generated-client` as the output path to use
+  $ prisma init --output ./generated-client
+
+Set up a new Prisma project and specify the url that will be used
+  $ prisma init --url mysql://user:password@localhost:3306/mydb
+
+Set up a new `prisma dev`-ready (local Prisma Postgres) Prisma project with an example model
+  $ prisma init --with-model
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "n10_n10_kimi_k31_bare_r5", schema "public" at "localhost:5435"
+
+Applying migration `20261209083325_init`
+
+The following migration(s) have been created and applied from new schema changes:
+
+prisma/migrations/
+  └─ 20261209083325_init/
+    └─ migration.sql
+
+Your database is now in sync with your schema.
+
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.42                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.1) to ./generated/prisma in 14ms
+
+[
+  {
+    id: 1,
+    email: 'alice@example.com',
+    name: 'Alice',
+    posts: [
+      {
+        id: 1,
+        title: 'My first post',
+        content: 'Hello from Prisma!',
+        published: false,
+        authorId: 1
+      },
+      {
+        id: 2,
+        title: 'My draft post',
+        content: null,
+        published: false,
+        authorId: 1
+      }
+    ]
+  }
+]
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "n10_n10_kimi_k31_bare_r5", schema "public" at "localhost:5435"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+ M .gitignore
+ M package.json
+?? ANSWER.md
+?? package-lock.json
+?? prisma.config.ts
+?? prisma/
+?? script.ts

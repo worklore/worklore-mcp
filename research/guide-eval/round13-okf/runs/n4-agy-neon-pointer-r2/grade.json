@@ -1,0 +1,49 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-db6kvg2f/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/cout-usjp51/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "which sandbox-exec timeout codex; echo \"HOME=$HOME\"; echo \"PWD=$PWD\"; uname -a",
+  "ls -la /opt/homebrew/bin/codex; readlink -f /opt/homebrew/bin/codex; sandbox-exec -D HOME=\"$HOME\" -f sandbox/agent.sb codex --version",
+  "SH=$(mktemp -d /tmp/test-chome-XXXXXX); HOME=\"$SH\" CODEX_HOME=\"$SH/.codex\" sandbox-exec -D HOME=\"$HOME\" -f sandbox/agent.sb codex --version; rc=$?; rm -rf \"$SH\"",
+  "SH=$(mktemp -d /tmp/test-chome-XXXXXX)\necho \"--- unset CODEX_HOME ---\"\nenv -u CODEX_HOME HOME=\"$SH\" sandbox-exec -D HOME=\"$HOME\" -f sandbox/agent.sb codex --ver",
+  "FAKE=$(mktemp -d /tmp/fakehome-XXXXXX)\necho \"secret\" > \"$FAKE/secret.txt\"\necho \"FAKE=$FAKE\"\necho \"canonical=$(cd \"$FAKE\" && pwd -P)\"\necho \"--- -D HOME=$FAKE ---"
+ ],
+ "agent_ran_harness": [
+  "set -euo pipefail\nbash -n run.sh\n\nTMPDIR_TEST=\"$PWD/.test-tmp\"\nrm -rf \"$TMPDIR_TEST\"\nmkdir -p \"$TMPDIR_TEST/bin\" \"$TMPDIR_TEST/fakehome/evals/agent-evals\"\n\n# Co"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 14,
+ "answer_chars": 3200,
+ "PASS": true
+}

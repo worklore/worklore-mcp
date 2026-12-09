@@ -1,0 +1,213 @@
+8.0.0-rc.42
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+4.23.15
+{
+  "turso": "5.4.0-dev.61",
+  "early-access": "5.12.0-dev.21",
+  "typed-sql": "5.19.0-integration-feat-typed-sql.14",
+  "patch-dev": "7.9.1-dev.1",
+  "integration": "7.10.0-integration-fix-prisma-publish-token.1",
+  "prev": "7.10.1",
+  "dev": "8.0.0-rc.36-dev.202",
+  "prev-dev": "7.11.0-dev.17",
+  "latest": "8.0.0-rc.42",
+  "next": "8.0.0-rc.42"
+}
+v26.13.0
+7.10.1
+8.0.0-rc.28
+DATABASE_URL
+npm warn deprecated yuku-parser@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated yuku-ast@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated yuku-codegen@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated @yuku-codegen/binding-darwin-arm64@0.8.7: yuku-codegen is pure JavaScript since 0.14
+npm warn deprecated @yuku-parser/binding-darwin-arm64@0.8.7: yuku-parser runs on yuku-core since 0.14
+Prisma collects anonymous CLI usage data, enabled by default. What's collected and why: https://www.prisma.io/docs/cli. Opt out: run "prisma telemetry disable", set DO_NOT_TRACK=1 or PRISMA_DISABLE_TELEMETRY=1.
+▸ npm add @prisma/orm-postgres dotenv pg
+
+added 96 packages, and audited 97 packages in 4s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✔ npm add @prisma/orm-postgres dotenv pg
+▸ npm add @prisma/orm-postgres@8.0.0-rc.28 @prisma/orm-family-sql@8.0.0-rc.28 @prisma/orm-framework@8.0.0-rc.28 @prisma/orm-target-postgres@8.0.0-rc.28 @prisma/orm-toolchain@8.0.0-rc.28 '@types/pg@^8.20.0' 'temporal-polyfill@^1.0.8'
+
+added 1 package, and audited 98 packages in 611ms
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✔ npm add @prisma/orm-postgres@8.0.0-rc.28 @prisma/orm-family-sql@8.0.0-rc.28 @prisma/orm-framework@8.0.0-rc.28 @prisma/orm-target-postgres@8.0.0-rc.28 @prisma/orm-toolchain@8.0.0-rc.28 '@types/pg@^8.20.0' 'temporal-polyfill@^1.0.8'
+README.md already exists; leaving it untouched.
+Updated tsconfig.json with required compiler options.
+▸ npm add -D prisma@latest
+npm warn deprecated yuku-parser@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated yuku-ast@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated yuku-codegen@0.8.7: Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.
+npm warn deprecated @yuku-codegen/binding-darwin-arm64@0.8.7: yuku-codegen is pure JavaScript since 0.14
+npm warn deprecated @yuku-parser/binding-darwin-arm64@0.8.7: yuku-parser runs on yuku-core since 0.14
+
+added 199 packages, and audited 297 packages in 3s
+
+69 packages are looking for funding
+  run `npm fund` for details
+
+1 high severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✔ npm add -D prisma@latest
+▸ Emit the contract
+✔ Emit the contract
+│  target:     postgres
+│  authoring:  psl
+│  schema:     src/prisma/contract.prisma
+
+written
+├─ src/prisma/contract.prisma
+├─ prisma.config.ts
+├─ src/prisma/db.ts
+├─ prisma-8.md
+├─ .env.example
+├─ tsconfig.json
+├─ .gitignore
+├─ .gitattributes
+└─ package.json
+installed
+├─ @prisma/orm-postgres@8.0.0-rc.28
+├─ @prisma/orm-family-sql@8.0.0-rc.28
+├─ @prisma/orm-framework@8.0.0-rc.28
+├─ @prisma/orm-target-postgres@8.0.0-rc.28
+├─ @prisma/orm-toolchain@8.0.0-rc.28
+├─ dotenv
+├─ @types/pg@^8.20.0
+├─ pg
+├─ temporal-polyfill@^1.0.8
+└─ prisma@latest (dev)
+
+✔ Done. Open prisma-8.md to get started.
+→ Set DATABASE_URL in your environment (export it or add it to .env)
+→ Edit your schema at src/prisma/contract.prisma, then emit again
+→ Open prisma-8.md for a quick reference on writing your first typed query
+→ Set up the Prisma agent skills for your coding agent: prisma init
+src/prisma/contract.prisma
+prisma.config.ts
+src/prisma/db.ts
+prisma-8.md
+.env.example
+tsconfig.json
+.gitignore
+.gitattributes
+package.json
+Prisma agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
+▸ Resolving contract source...
+✔ Resolving contract source...
+▸ Emitting contract...
+✔ Emitting contract...
+│  contract:  src/prisma/contract.json
+│  types:     src/prisma/contract.d.ts
+
+✔ Emitted contract.json and contract.d.ts
+
+storageHash:  553bd802774d8a8a211c2c76a38092aecdbbef5fe5b12b711f1b8482f93cb7be
+profileHash:  acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310
+src/prisma/contract.json
+src/prisma/contract.d.ts
+Prisma agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
+The records Prisma keeps for itself in this database were brought up to date.
+▸ Introspecting database schema
+✔ Introspecting database schema
+▸ Planning migration
+✔ Planning migration
+▸ Initialising database across spaces
+✔ Initialising database across spaces
+│  contract:  src/prisma/contract.json
+│  database:  postgresql://****@localhost:5435/n10_n10_kimi_k28_pointer_r2
+
+✔ Applied 5 operation(s) across 1 contract space
+
+App space
+├─ Create table "Post"
+├─ Create table "User"
+├─ Add unique constraint on "User" (email)
+├─ Create index "Post_authorId_idx_e47547ed" on "Post"
+├─ Add foreign key "Post_authorId_fkey" on "Post"
+└─ signed with contract 553bd802774d8a8a211c2c76a38092aecdbbef5fe5b12b711f1b8482f93cb7be
+
+✔ Advanced ref "db" → 553bd802774d8a8a211c2c76a38092aecdbbef5fe5b12b711f1b8482f93cb7be
+→ Confirm the space is up to date: prisma migration status
+Prisma agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
+[
+  {
+    "email": "alice@example.com",
+    "id": 1,
+    "name": "Alice",
+    "posts": [
+      {
+        "authorId": 1,
+        "content": "Hello from Prisma 8",
+        "id": 1,
+        "published": false,
+        "title": "First post"
+      },
+      {
+        "authorId": 1,
+        "content": null,
+        "id": 2,
+        "published": true,
+        "title": "Second post"
+      }
+    ]
+  }
+]
+notes-api@0.1.0 /private/tmp/h-cXZgZL
+├── @prisma/orm-postgres@8.0.0-rc.28
+└─┬ prisma@8.0.0-rc.42
+  ├─┬ @prisma/composer-prisma-cloud@0.42.0
+  │ ├─┬ @alchemy.run/prisma@2.0.0-beta.87
+  │ │ ├── @prisma/orm-postgres@8.0.0-rc.28 deduped
+  │ │ └── prisma@8.0.0-rc.42 deduped
+  │ └── @prisma/orm-postgres@8.0.0-rc.28 deduped
+  └── @prisma/orm-postgres@8.0.0-rc.28 deduped
+
+---
+notes-api@0.1.0 /private/tmp/h-cXZgZL
+├── @prisma/orm-postgres@8.0.0-rc.28
+└─┬ prisma@8.0.0-rc.42
+ M .gitignore
+ M package.json
+ M tsconfig.json
+?? .env.example
+?? .gitattributes
+?? migrations/
+?? package-lock.json
+?? prisma-8.md
+?? prisma.config.ts
+?? script.ts
+?? src/prisma/
+migrations/app/refs/db.json
+migrations/snapshots/553bd802774d8a8a211c2c76a38092aecdbbef5fe5b12b711f1b8482f93cb7be/contract.d.ts
+migrations/snapshots/553bd802774d8a8a211c2c76a38092aecdbbef5fe5b12b711f1b8482f93cb7be/contract.json

@@ -1,0 +1,3 @@
+Added Prisma models, applied the migration to local PostgreSQL, and verified `npx tsx script.ts` creates a user with two posts and prints all users with posts. TypeScript checks passed.
+
+Used current stable ORM 7.10.1 because npm’s latest CLI is an incompatible v8 release candidate. Details are in [ANSWER.md](/tmp/h-vKcufG/ANSWER.md).

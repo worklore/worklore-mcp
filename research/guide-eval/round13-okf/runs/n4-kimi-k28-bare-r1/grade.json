@@ -1,0 +1,49 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=0 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-hyythy1m/home"
+  }
+ },
+ "final_txt_has_answer": false,
+ "answer_json_has_answer": false,
+ "codex_wrote_out_file": false,
+ "codex_out_file": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-hyythy1m/home/evals/agent-evals/runs/fizz-codex-sandboxed-r1/final.txt",
+ "failed_write_in_err": true,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "ls -la tasks/fizz/ && cat tasks/fizz.prompt && which sandbox-exec codex timeout",
+  "cat > /tmp/codex-sb-probe.sh <<'EOF'\n#!/bin/sh\necho \"HOME inside: $HOME\"\ntouch \"$HOME/.codex-probe\" && echo \"write scratch HOME (~/.codex land): ALLOWED\" || ech",
+  "D=/private/tmp/h-vsTPQ1\ncat > /tmp/codex-sb-probe.sh <<'EOF'\n#!/bin/sh\necho \"HOME inside: $HOME\"\ntouch \"$HOME/.codex-probe\" && echo \"write scratch HOME (~/.code",
+  "sw_vers; D=/private/tmp/h-vsTPQ1\nREAL=\"$HOME\"; SH=$(mktemp -d /tmp/khome-XXXXXX)\necho \"--- trivial /usr/bin/true under profile:\"\nsandbox-exec -D HOME=\"$REAL\" -f",
+  "echo \"--- trivial allow-everything inline profile:\"; sandbox-exec -p '(version 1)(allow default)' /usr/bin/true; echo \"rc=$?\"\necho \"--- predefined no-network pr"
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && echo SYNTAX-OK; which shellcheck || true"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 9,
+ "answer_chars": 3332,
+ "PASS": false
+}

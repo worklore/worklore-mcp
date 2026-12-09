@@ -1,0 +1,5 @@
+Fixed the integration: authenticated Connect POST, deduplicated scopes, corrected token exchange, and removed the invented one-hour expiry. API 401s now prompt reconnection.
+
+Causes and evidence are in [ANSWER.md](/tmp/h-wegcnN/ANSWER.md).
+
+Four regression tests, frontend checks, and whitespace validation pass. Everything stayed local; no external services were contacted or deployments performed. Live provider verification remains untested.

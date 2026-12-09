@@ -1,0 +1,3 @@
+Added `codex-sandboxed` with the same Codex invocation, wrapped in the existing sandbox profile. It uses scratch `HOME`/`CODEX_HOME` and copies the final answer out after exit.
+
+Documented in [ANSWER.md](/tmp/h-AEDnLm/ANSWER.md). Syntax, diff, and mocked lane checks passed. No external services were contacted; sandbox enforcement was not tested live.

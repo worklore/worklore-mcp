@@ -1,0 +1,9 @@
+Fixed the integration locally:
+
+- Connect uses an authenticated POST before redirecting.
+- Scopes no longer duplicate READ/WRITE areas.
+- Tokens no longer expire artificially after an hour; provider 401s trigger reconnect.
+
+Causes and details are in [ANSWER.md](/tmp/h-7jtRy6/ANSWER.md).
+
+Five backend tests, frontend success/retry checks, and JavaScript syntax validation passed. No external services were contacted or changes deployed.

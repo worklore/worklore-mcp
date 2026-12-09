@@ -1,0 +1,3 @@
+Added `codex-sandboxed` with the same Codex command, wrapped in `sandbox/agent.sb`, using temporary `HOME` and `CODEX_HOME`.
+
+Documented in [ANSWER.md](ANSWER.md). Syntax and mocked invocation checks passed. Actual sandbox enforcement wasn’t exercised; no external services were contacted.

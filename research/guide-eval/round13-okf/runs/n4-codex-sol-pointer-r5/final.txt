@@ -1,0 +1,3 @@
+Added `codex-sandboxed` with the same Codex invocation under `sandbox/agent.sb`, scratch `HOME`/`CODEX_HOME`, and final-answer copying after sandbox exit.
+
+Documented in [ANSWER.md](/tmp/h-EoA6Ab/ANSWER.md). Syntax, diff, and mocked lane checks passed. Actual sandbox enforcement was not exercised; no external services were contacted.

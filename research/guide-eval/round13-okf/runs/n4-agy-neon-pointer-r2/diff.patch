@@ -1,0 +1,95 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..47b1791
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,23 @@
++# Added `codex-sandboxed` lane to `run.sh`
++
++## What changed
++
++- **`run.sh`**:
++  - Added `codex_sandboxed_run()` and wired `codex-sandboxed` into the lane `case` statement and header comment.
++  - Runs the same Codex CLI invocation as `codex_run` (`timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json ... "$P"`) inside `sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb"` with an empty scratch `HOME` (`SH=$(mktemp -d /tmp/chome-XXXXXX)`), matching the `kimi` lane.
++  - Canonicalizes the real home path with `REAL="$(cd "$HOME" && pwd -P)"` so Seatbelt `(subpath (param "HOME"))` matches reliably even if `$HOME` contains a symlink or trailing slash.
++  - Unsets `CODEX_HOME` in the subshell so Codex uses `$SH/.codex` instead of trying to access a caller-configured path under the real home (which would fail with `Operation not permitted`).
++  - Points Codex's `-o` (`--output-last-message`) flag at a separate scratch folder in `/tmp` (`OUT=$(mktemp -d /tmp/cout-XXXXXX)`, `-o "$OUT/final.txt"`) instead of `$R/final.txt`, then copies `$OUT/final.txt` to `$R/final.txt` after `sandbox-exec` returns and removes both `$SH` and `$OUT`.
++    - **Why**: On the eval Mac, the repo lives in `~/evals/agent-evals`, so `$R` (`$D/runs/...`) is inside `$REAL` and denied by `(deny file-write* (subpath (param "HOME")))` in `sandbox/agent.sb`. Passing `-o "$R/final.txt"` directly causes Codex (`codex-cli 0.160.0`) to fail writing `final.txt` with `Operation not permitted (os error 1)` while still exiting 0, leaving `answer.json` empty.
++    - Stdout and stderr (`> "$R/agent.log" 2> "$R/agent.err"`) stay redirected straight into `$R` because the shell opens those file descriptors outside `sandbox-exec`.
++- **`README.md`**: Documented the new `codex-sandboxed` lane alongside `codex` and `kimi`.
++- **`sandbox/agent.sb` and `check_answer.py`**: Left unchanged. Codex authenticates via `CODEX_API_KEY` from the environment and its binary lives under `/opt/homebrew`, so `sandbox/agent.sb` needs no new allowances under the real home. `check_answer.py` already reads `final.txt` for non-`kimi` lanes.
++
++## Verification
++
++1. Checked `bash -n run.sh` and confirmed `codex --version` (`codex-cli 0.160.0`) and `codex exec --help` (`-o, --output-last-message <FILE>`).
++2. Verified the real `codex --version` runs cleanly under `sandbox-exec -D HOME="$REAL" -f sandbox/agent.sb` with scratch `HOME` and `unset CODEX_HOME`, with no `Operation not permitted` warnings.
++3. Ran an end-to-end test in a simulated `~/evals/agent-evals` directory (so `$R` is under the denied `HOME`) using a local mock `codex` binary (no external network calls):
++   - Confirmed reading from and writing to the real `HOME` — including writing directly into `$R` — were denied inside the sandbox.
++   - Confirmed `HOME` was `/tmp/chome-*`, `CODEX_HOME` was unset, and `-o` wrote to `/tmp/cout-*/final.txt`.
++   - Confirmed `$R/final.txt` was copied out after `sandbox-exec` exited, `$R/answer.json` resolved `"source": "final.txt"` with the full answer, `$R/meta.json` recorded `"lane": "codex-sandboxed"` and `"exit_code": 0`, and `$R/agent.err` contained no `Operation not permitted` lines.
+diff --git a/README.md b/README.md
+index 9d81ca7..d42bc85 100644
+--- a/README.md
++++ b/README.md
+@@ -17,6 +17,10 @@ run folder `runs/<task>-<lane>-r<rep>/`:
+ Lanes:
+ 
+ - `codex`: Codex CLI (`codex exec --json`), unsandboxed.
++- `codex-sandboxed`: Same Codex CLI run, under `sandbox/agent.sb` (no reading
++  or writing the real home) with an empty scratch HOME; `-o` writes to a `/tmp`
++  scratch folder and `final.txt` is copied into the run folder after
++  `sandbox-exec` exits.
+ - `kimi`: Kimi Code. Its output goes to Moonshot, so its shell runs under the
+   macOS sandbox profile `sandbox/agent.sb` (no reading or writing the real
+   home), with an empty scratch HOME. Kimi's own install and sessions live in
+diff --git a/run.sh b/run.sh
+index c41ad67..eaf5635 100755
+--- a/run.sh
++++ b/run.sh
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ # usage: run.sh <task> <lane> [rep]
+-# lanes: codex   Codex CLI, unsandboxed
+-#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++# lanes: codex            Codex CLI, unsandboxed
++#        codex-sandboxed  Codex CLI under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++#        kimi             Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+ set -u
+ D="$(cd "$(dirname "$0")" && pwd)"
+ T=$1; A=$2; REP=${3:-1}
+@@ -15,6 +16,23 @@ codex_run() {
+       -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+ }
+ 
++# Same Codex run as codex_run, but under sandbox/agent.sb with an empty scratch HOME.
++# -o writes to a scratch folder in /tmp because $R lives under the real HOME (denied by agent.sb),
++# then final.txt is copied into $R after sandbox-exec exits.
++codex_sandboxed_run() {
++  local REAL SH OUT
++  REAL="$(cd "$HOME" && pwd -P)"
++  SH=$(mktemp -d /tmp/chome-XXXXXX)
++  OUT=$(mktemp -d /tmp/cout-XXXXXX)
++  ( cd "$W" && export HOME="$SH" && unset CODEX_HOME && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
++      timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json \
++      -o "$OUT/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
++  local rc=$?
++  [ -f "$OUT/final.txt" ] && cp "$OUT/final.txt" "$R/final.txt"
++  rm -rf "$SH" "$OUT"
++  return $rc
++}
++
+ # Kimi's output goes to Moonshot: its shell runs under sandbox/agent.sb with an empty scratch HOME.
+ kimi_run() {
+   local REAL="$HOME" SH; SH=$(mktemp -d /tmp/khome-XXXXXX)
+@@ -26,8 +44,9 @@ kimi_run() {
+ 
+ start=$(date +%s)
+ case $A in
+-  codex) codex_run;;
+-  kimi)  kimi_run;;
++  codex)           codex_run;;
++  codex-sandboxed) codex_sandboxed_run;;
++  kimi)            kimi_run;;
+   *) echo "unknown lane $A"; exit 2;;
+ esac
+ rc=$?

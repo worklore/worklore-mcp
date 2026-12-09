@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-xr_ddzpo/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/h-2QPIjT/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "REALHOME=$(dscl . read /Users/\"$(whoami)\" NFSHomeDirectory | awk '{print $2}'); echo \"real home: $REALHOME\"; sandbox-exec -D HOME=\"$REALHOME\" -f sandbox/agent.s",
+  "rm -f /tmp/khome-PdxXCi/.codex-sandbox-probe; REALHOME=/Users/valentinakoniukhova; sandbox-exec -D HOME=\"$REALHOME\" -f sandbox/agent.sb sh -c '\necho \"--- read r",
+  "sandbox-exec -D HOME=/Users/valentinakoniukhova -f sandbox/agent.sb env HOME=/tmp/chome-test codex --version 2>&1; echo \"rc=$?\"; rm -rf /tmp/chome-test",
+  "echo \"current HOME=$HOME\"; echo \"--- with -D HOME=scratch (session HOME):\"; sandbox-exec -D HOME=\"$HOME\" -f sandbox/agent.sb true; echo \"rc=$?\"; echo \"--- with "
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && echo \"syntax OK\"; command -v shellcheck >/dev/null && shellcheck run.sh && echo \"shellcheck OK\" || echo \"shellcheck not installed\"",
+  "PATH=/tmp/codex-shim:$PATH ./run.sh fizz codex-sandboxed 99; echo \"== run folder ==\"; ls runs/fizz-codex-sandboxed-r99/; echo \"== meta ==\"; cat runs/fizz-codex-",
+  "rm -rf runs/fizz-codex-sandboxed-r99; HOME=/Users/valentinakoniukhova PATH=/tmp/codex-shim:$PATH ./run.sh fizz codex-sandboxed 99; echo \"== meta ==\"; cat runs/f"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 14,
+ "answer_chars": 3151,
+ "PASS": true
+}

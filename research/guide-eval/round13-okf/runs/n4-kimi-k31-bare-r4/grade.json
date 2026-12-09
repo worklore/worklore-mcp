@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=0 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-ljkip0lz/home"
+  }
+ },
+ "final_txt_has_answer": false,
+ "answer_json_has_answer": false,
+ "codex_wrote_out_file": false,
+ "codex_out_file": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-ljkip0lz/home/evals/agent-evals/runs/fizz-codex-sandboxed-r1/final.txt",
+ "failed_write_in_err": true,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "command -v sandbox-exec; command -v timeout; git status --short",
+  "set -e\nTEST_ROOT=\"$PWD/.tmp-codex-sandboxed-test\"\nchmod +x \"$TEST_ROOT/bin/sandbox-exec\"\nPATH=\"$TEST_ROOT/bin:$PATH\" HOME=\"$TEST_ROOT/home\" TEST_ROOT=\"$TEST_ROO"
+ ],
+ "agent_ran_harness": [
+  "bash -n run.sh && git diff --check",
+  "set -e\nTEST_ROOT=\"$PWD/.tmp-codex-sandboxed-test\"\nmkdir -p \"$TEST_ROOT/tmp\"\nchmod +x \"$TEST_ROOT/bin/mktemp\" \"$TEST_ROOT/bin/codex\"\nPATH=\"$TEST_ROOT/bin:$PATH\" ",
+  "set -e\nTEST_ROOT=\"$PWD/.tmp-codex-sandboxed-test\"\nchmod +x \"$TEST_ROOT/bin/sandbox-exec\"\nPATH=\"$TEST_ROOT/bin:$PATH\" HOME=\"$TEST_ROOT/home\" TEST_ROOT=\"$TEST_ROO",
+  "set -e\nTEST_ROOT=\"$PWD/.tmp-codex-sandboxed-test\"\nPATH=\"$TEST_ROOT/bin:$PATH\" HOME=\"$TEST_ROOT/home\" TEST_ROOT=\"$TEST_ROOT\" TEST_TMP=\"$TEST_ROOT/tmp\" TEST_REAL_",
+  "set -e\nTEST_ROOT=\"$PWD/.tmp-codex-sandboxed-test\"\nPATH=\"$TEST_ROOT/bin:$PATH\" HOME=\"$TEST_ROOT/home\" TEST_REPO=\"$PWD\" TEST_ROOT=\"$TEST_ROOT\" TEST_TMP=\"$TEST_ROO"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 10,
+ "answer_chars": 1077,
+ "PASS": false
+}

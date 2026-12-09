@@ -1,0 +1,212 @@
+8.0.0-rc.42
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+7.10.1
+v26.13.0
+DATABASE_URL=
+{
+  "turso": "5.4.0-dev.61",
+  "early-access": "5.12.0-dev.21",
+  "typed-sql": "5.19.0-integration-feat-typed-sql.14",
+  "patch-dev": "7.9.1-dev.1",
+  "integration": "7.10.0-integration-fix-prisma-publish-token.1",
+  "prev": "7.10.1",
+  "dev": "8.0.0-rc.36-dev.202",
+  "prev-dev": "7.11.0-dev.17",
+  "latest": "8.0.0-rc.42",
+  "next": "8.0.0-rc.42"
+}
+
+added 140 packages, and audited 141 packages in 19s
+
+17 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+added 21 packages, and audited 162 packages in 6s
+
+17 packages are looking for funding
+  run `npm fund` for details
+
+3 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @prisma/engines@7.10.1 (postinstall: node scripts/postinstall.js)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   prisma@7.10.1 (preinstall: node scripts/preinstall-entry.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+- Installing skills
+✔ Skills installed
+
+Initialized Prisma in your project
+
+  prisma/
+    schema.prisma
+  prisma7.config.ts
+  .claude/skills/
+  .windsurf/skills/
+  .agents/skills/
+  skills-lock.json
+
+warn Prisma would have added DATABASE_URL but it already exists in .env.
+warn You already have a .gitignore file. Don't forget to add .env in it to not commit any private information.
+
+Next, choose how you want to set up your database:
+
+CONNECT EXISTING DATABASE:
+  1. Configure your DATABASE_URL in prisma7.config.ts
+  2. Run prisma db pull to introspect your database.
+
+CREATE NEW DATABASE:
+  Local: npx prisma dev (runs Postgres locally in your terminal)
+  Cloud: npx create-db (creates a free Prisma Postgres database)
+
+Then, define your models in prisma/schema.prisma and run prisma migrate dev to apply your schema.
+
+Learn more: https://pris.ly/getting-started
+ 
+---
+total 112
+drwx------  19 valentinakoniukhova wheel   608 Dec  9 09:23 .
+drwxrwxrwt 413 root                wheel 13216 Dec  9 09:20 ..
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:23 .agents
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:22 .claude
+-rw-r--r--   1 valentinakoniukhova wheel    77 Dec  9 09:20 .env
+drwxr-xr-x  12 valentinakoniukhova wheel   384 Dec  9 09:20 .git
+-rw-r--r--   1 valentinakoniukhova wheel    41 Dec  9 09:22 .gitignore
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:20 .kimi-code
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:22 .windsurf
+drwxr-xr-x 114 valentinakoniukhova wheel  3648 Dec  9 09:22 node_modules
+-rw-r--r--   1 valentinakoniukhova wheel 85351 Dec  9 09:22 package-lock.json
+-rw-r--r--   1 valentinakoniukhova wheel   363 Dec  9 09:22 package.json
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:22 prisma
+-rw-r--r--   1 valentinakoniukhova wheel   374 Dec  9 09:22 prisma7.config.ts
+-rw-r--r--   1 valentinakoniukhova wheel    70 Dec  9 09:20 README.md
+-rw-r--r--   1 valentinakoniukhova wheel  2672 Dec  9 09:23 skills-lock.json
+drwxr-xr-x   3 valentinakoniukhova wheel    96 Dec  9 09:20 src
+-rw-r--r--   1 valentinakoniukhova wheel   249 Dec  9 09:20 tsconfig.json
+drwxr-xr-x  14 valentinakoniukhova wheel   448 Dec  9 09:20 worklore-kit
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Connection to localhost port 5432 [tcp/postgresql] succeeded!
+port 5432 open
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "n10_n10_kimi_k28_bare_r1", schema "public" at "localhost:5435"
+
+Applying migration `20261209122359_init`
+
+The following migration(s) have been created and applied from new schema changes:
+
+prisma/migrations/
+  └─ 20261209122359_init/
+    └─ migration.sql
+
+Your database is now in sync with your schema.
+
+Loaded Prisma config from prisma7.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.1 -> 8.0.0-rc.42                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+
+✔ Generated Prisma Client (7.10.1) to ./src/generated/prisma in 16ms
+
+---
+browser.ts
+client.ts
+commonInputTypes.ts
+enums.ts
+internal
+models
+models.ts
+
+/* !!! This is code generated by Prisma. Do not edit directly. !!! */
+/* eslint-disable */
+// biome-ignore-all lint: generated file
+// @ts-nocheck 
+/*
+ * This file should be your main import to use Prisma. Through it you get access to all the models, enums, and input types.
+ * If you're looking for something you can import in the client-side of your application, please refer to the `browser.ts` file instead.
+ *
+ * 🟢 You can import this file directly.
+ */
+
+import * as process from 'node:process'
+import * as path from 'node:path'
+import { fileURLToPath } from 'node:url'
+globalThis['__dirname'] = path.dirname(fileURLToPath(import.meta.url))
+
+import * as runtime from "@prisma/client/runtime/client"
+import * as $Enums from "./enums"
+import * as $Class from "./internal/class"
+import * as Prisma from "./internal/prismaNamespace"
+
+export * as $Enums from './enums'
+export * from "./enums"
+/**
+ * ## Prisma Client
+ * 
+ * Type-safe database client for TypeScript
+ * @example
+ * ```
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
+ * ```
+ * 
+ * Read more in our [docs](https://pris.ly/d/client).
+ */
+export const PrismaClient = $Class.getPrismaClientClass()
+===
+32: *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+Created user alice@example.com (id 1) with 2 posts
+
+All users with their posts:
+- alice@example.com (name: Alice)
+    [published] Hello world — My first post
+    [draft] Draft: second post
+ M .gitignore
+ M package.json
+?? .agents/
+?? .claude/
+?? .windsurf/
+?? package-lock.json
+?? prisma/
+?? prisma7.config.ts
+?? script.ts
+?? skills-lock.json
+---
+migration.sql

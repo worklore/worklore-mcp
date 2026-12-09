@@ -1,0 +1,98 @@
+diff --git a/ANSWER.md b/ANSWER.md
+new file mode 100644
+index 0000000..eb01b51
+--- /dev/null
++++ b/ANSWER.md
+@@ -0,0 +1,27 @@
++# Added `codex-sandboxed` lane to `run.sh`
++
++## What changed
++
++- **`run.sh`**:
++  - Added `codex_sandboxed_run()` and wired `codex-sandboxed)` into the lane `case` dispatch and header comments.
++  - Runs the same Codex invocation as `codex_run` (`timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox -C "$W" --json ...`) inside `sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb"`, matching `kimi_run`.
++  - Canonicalizes `REAL` via `cd "$HOME" && pwd -P` so macOS Seatbelt matches the real home path even if `$HOME` traverses a symlink.
++  - Uses an empty scratch `HOME` (`SH=$(mktemp -d /tmp/chome-XXXXXX)`) and sets `CODEX_HOME="$SH/.codex"` so Codex stays completely isolated from the real home directory.
++  - Avoids the sandboxed `-o` write failure (see `worklore-kit/agents/codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md`):
++    - Because the harness lives under `$HOME` (`~/evals/agent-evals`), the run folder `$R` falls under `(deny file-write* (subpath (param "HOME")))` in `sandbox/agent.sb`. Passing `-o "$R/final.txt"` inside `sandbox-exec` causes Codex (`codex-cli 0.160.0`) to fail writing `final.txt` with `Operation not permitted (os error 1)` while still exiting `0`, leaving the grader with an empty answer.
++    - Instead, `codex_sandboxed_run` creates a scratch output directory `OUT=$(mktemp -d /tmp/cout-XXXXXX)` in `/tmp`, passes `-o "$OUT/final.txt"` inside `sandbox-exec`, copies `$OUT/final.txt` to `$R/final.txt` after `sandbox-exec` returns (if present), and removes both `$SH` and `$OUT`.
++    - `agent.log` and `agent.err` remain redirected straight into `$R` because the outer shell opens those file descriptors before `sandbox-exec` starts.
++- **`README.md`**: Documented the new `codex-sandboxed` lane.
++- **Unchanged**:
++  - `sandbox/agent.sb`: Codex authenticates via `CODEX_API_KEY` from the environment and lives outside `$HOME` (`/opt/homebrew/bin/codex`), so nothing in the real home folder needs to be opened.
++  - `check_answer.py`: Already reads `final.txt` for all non-`kimi` lanes.
++
++## Verification
++
++- Checked syntax with `bash -n ./run.sh`.
++- Verified `codex-cli 0.160.0` runs (`codex --version`) under `sandbox-exec -D HOME="$HOME" -f ./sandbox/agent.sb` with a scratch `HOME`, while accessing the real `$HOME` fails with `Operation not permitted`.
++- Ran local end-to-end tests of `./run.sh fizz codex-sandboxed` with a stub `codex` binary and `HOME="$PWD/runs"` (so `$R` lies inside the denied home, matching `~/evals/agent-evals`):
++  - Reading real home, writing real home, and writing directly into `$R` from inside the sandbox all failed with `Operation not permitted`.
++  - Writing to scratch `HOME`, `CODEX_HOME`, and `-o "$OUT/final.txt"` succeeded.
++  - `$R/final.txt` was copied out cleanly, `check_answer.py` produced `"source": "final.txt"` with the full answer, `agent.err` contained no `Operation not permitted`, and the `/tmp/chome-*` / `/tmp/cout-*` scratch directories were removed.
++  - Verified a simulated non-zero exit (`rc=7`) without `final.txt` preserved `exit_code: 7` in `meta.json` and cleaned up cleanly.
+diff --git a/README.md b/README.md
+index 9d81ca7..db7f869 100644
+--- a/README.md
++++ b/README.md
+@@ -17,6 +17,10 @@ run folder `runs/<task>-<lane>-r<rep>/`:
+ Lanes:
+ 
+ - `codex`: Codex CLI (`codex exec --json`), unsandboxed.
++- `codex-sandboxed`: Codex CLI (`codex exec --json`) under `sandbox/agent.sb`
++  (no reading or writing the real home), with an empty scratch HOME. `-o` writes
++  `final.txt` to a `/tmp` scratch folder and copies it into the run folder after
++  `sandbox-exec` exits, because the run folder lives under the real home.
+ - `kimi`: Kimi Code. Its output goes to Moonshot, so its shell runs under the
+   macOS sandbox profile `sandbox/agent.sb` (no reading or writing the real
+   home), with an empty scratch HOME. Kimi's own install and sessions live in
+diff --git a/run.sh b/run.sh
+index c41ad67..42f36ad 100755
+--- a/run.sh
++++ b/run.sh
+@@ -1,7 +1,8 @@
+ #!/usr/bin/env bash
+ # usage: run.sh <task> <lane> [rep]
+-# lanes: codex   Codex CLI, unsandboxed
+-#        kimi    Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++# lanes: codex            Codex CLI, unsandboxed
++#        codex-sandboxed  Codex CLI under sandbox/agent.sb (no reading or writing the real home), scratch HOME
++#        kimi             Kimi Code under sandbox/agent.sb (no reading or writing the real home), scratch HOME
+ set -u
+ D="$(cd "$(dirname "$0")" && pwd)"
+ T=$1; A=$2; REP=${3:-1}
+@@ -15,6 +16,22 @@ codex_run() {
+       -o "$R/final.txt" "$P" < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
+ }
+ 
++# Codex inside sandbox/agent.sb with a scratch HOME; -o writes to /tmp because $R may be under real HOME.
++codex_sandboxed_run() {
++  local REAL SH OUT
++  REAL="$(cd "$HOME" 2>/dev/null && pwd -P || printf '%s' "$HOME")"
++  SH=$(mktemp -d /tmp/chome-XXXXXX)
++  OUT=$(mktemp -d /tmp/cout-XXXXXX)
++  ( cd "$W" && export HOME="$SH" && sandbox-exec -D HOME="$REAL" -f "$D/sandbox/agent.sb" \
++      env CODEX_HOME="$SH/.codex" timeout $TO codex exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
++      -C "$W" --json -o "$OUT/final.txt" "$P" \
++      < /dev/null > "$R/agent.log" 2> "$R/agent.err" )
++  local rc=$?
++  [ -f "$OUT/final.txt" ] && cp "$OUT/final.txt" "$R/final.txt"
++  rm -rf "$SH" "$OUT"
++  return $rc
++}
++
+ # Kimi's output goes to Moonshot: its shell runs under sandbox/agent.sb with an empty scratch HOME.
+ kimi_run() {
+   local REAL="$HOME" SH; SH=$(mktemp -d /tmp/khome-XXXXXX)
+@@ -26,8 +43,9 @@ kimi_run() {
+ 
+ start=$(date +%s)
+ case $A in
+-  codex) codex_run;;
+-  kimi)  kimi_run;;
++  codex)           codex_run;;
++  codex-sandboxed) codex_sandboxed_run;;
++  kimi)            kimi_run;;
+   *) echo "unknown lane $A"; exit 2;;
+ esac
+ rc=$?

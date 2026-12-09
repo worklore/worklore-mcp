@@ -1,0 +1,5 @@
+Fixed the integration: authenticated Connect flow, valid scopes, provider-specific token exchange, and revocation handling without false hourly expiry.
+
+Causes and validation are documented in [ANSWER.md](/tmp/h-Bpkfnv/ANSWER.md).
+
+Five backend tests and frontend success/failure checks pass. All validation was offline; no external services were contacted.

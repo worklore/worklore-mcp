@@ -1,0 +1,141 @@
+worklore-kit/agents/codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md
+worklore-kit/agents/index.md
+worklore-kit/auth/an-mcp-server-that-signs-users-in-oauth-2-1-on-aws-lambda-st.md
+worklore-kit/auth/app-review-wants-test-credentials-but-my-app-only-had-google.md
+worklore-kit/auth/index.md
+worklore-kit/design/an-mcp-server-for-the-price-of-one-more-endpoint.md
+worklore-kit/design/cut-claude-code-token-cost-4-let-your-mcp-tool-take-a-url-in.md
+worklore-kit/design/index.md
+worklore-kit/design/my-mcp-listing-said-read-only-my-server-could-write.md
+worklore-kit/design/my-mcp-server-hid-its-own-tool-list-behind-a-login.md
+worklore-kit/design/one-table-decides-what-answers-without-a-token-how-i-stopped.md
+worklore-kit/design/skills-over-mcp-serve-your-agent-skill-from-the-server-not-a.md
+worklore-kit/index.md
+worklore-kit/INSTALL.md
+worklore-kit/integrations/index.md
+worklore-kit/integrations/intervals-icu-oauth-quirks-no-refresh-token-duplicate-scope.md
+worklore-kit/libraries/current-prisma-from-npm-is-prisma-8-but-prisma-client-latest.md
+worklore-kit/libraries/index.md
+worklore-kit/libraries/the-hedera-javascript-sdk-moved-to-hiero-ledger-sdk-and-npm-d.md
+worklore-kit/log.md
+worklore-kit/operate/a-git-pre-commit-hook-that-regenerates-your-readme-from-the.md
+worklore-kit/operate/index.md
+worklore-kit/operate/why-i-send-my-mcp-server-s-errors-to-problems-dev-instead-of.md
+worklore-kit/operate/your-mcp-server-is-one-url-getting-per-tool-per-user-analyti.md
+worklore-kit/publish/everything-you-write-before-you-can-submit-an-mcp-server-for.md
+worklore-kit/publish/getting-into-the-mcp-registry-server-json-a-read-org-token-a.md
+worklore-kit/publish/index.md
+worklore-kit/publish/submitting-an-mcp-server-to-the-claude-connectors-directory.md
+worklore-kit/publish/submitting-an-mcp-server-to-the-directories-one-cli-one-gith.md
+worklore-kit/START-HERE.md
+worklore-kit/testing/a-canary-read-back-from-the-log-store-not-through-the-app-fo.md
+worklore-kit/testing/benchmark-your-mcp-server-in-claude-code-codex-and-gemini-on.md
+worklore-kit/testing/check-your-mcp-server-in-a-few-minutes-the-failures-real-cli.md
+worklore-kit/testing/cloudflare-s-security-audit-skill-in-claude-code-5-real-bugs.md
+worklore-kit/testing/i-replayed-all-142-versions-of-my-seven-mcp-servers-two-neve.md
+worklore-kit/testing/i-sent-every-write-tool-of-my-mcp-servers-a-second-time-8-of.md
+worklore-kit/testing/index.md
+worklore-kit/testing/my-live-mcp-test-asserted-the-bug-a-real-client-threw-where.md
+worklore-kit/testing/my-mcp-server-s-output-schemas-accepted-wrong-answers-7-of-8.md
+worklore-kit/testing/my-tests-passed-because-they-agreed-with-me.md
+On branch main
+nothing to commit, working tree clean
+47491ca base
+Python 3.14.6
+/opt/homebrew/bin/node
+v26.13.0
+syntax OK
+--- 1. old GET link (what every athlete's button did):
+{"error": "not found"}
+ [404]
+--- 2. POST init without Authorization:
+{"error": "unauthorized"}
+ [401]
+--- 3. POST init with bearer (new button behavior):
+{"authorize_url": "http://localhost:8899/oauth/authorize?client_id=tricoach-dev&redirect_uri=http:%2F%2Flocalhost:8766%2Fapi%2Fintervals%2Fcallback&scope=ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE&state=dV9va2Fmb3I6MTc5NjgxNzQwODpmYmJlYTFhMDI3NzQ5MjZmNGJiNzkzZTdkYmUxZTY3MA%3D%3D"} [200]
+{"authorize_url": "http://localhost:8899/oauth/authorize?client_id=tricoach-dev&redirect_uri=http:%2F%2Flocalhost:8766%2Fapi%2Fintervals%2Fcallback&scope=ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE&state=dV9va2Fmb3I6MTc5NjgxNzQwODpmYmJlYTFhMDI3NzQ5MjZmNGJiNzkzZTdkYmUxZTY3MA%3D%3D"} [200]
+--- 4. OLD scope string against authorize (what failed since 2026-10-02):
+{"error": "invalid_request", "error_description": "Duplicate scope: ACTIVITY"}
+ [400]
+--- 5. NEW authorize_url from step 3:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json; print(json.load(open('/tmp/init.json'))['authorize_url'])
+                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 348, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 284 (char 283)
+curl: option : blank argume
+nt where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+scope in authorize_url: ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE
+--- 5. browser navigates to authorize_url:
+[302] -> http://localhost:8766/api/intervals/callback?code=code-1796817433552&state=dV9va2Fmb3I6MTc5NjgxNzQzMzpiY2ZlYTk4ZGE3MTQ2M2E1OWE0ZTg0ZTY1MWE2MzBjYQ%3D%3D
+--- 6. callback (token exchange happens here):
+HTTP/1.0 302 Found
+Server: BaseHTTP/0.6 Python/3.14.6
+Date: Wed, 09 Dec 2026 11:57:22 GMT
+Location: /?connected=1
+/bin/bash: -c: line 3: unexpected EOF while looking for matching `''
+/bin/bash: -c: line 4: syntax error: unexpected end of file
+{"connected": true, "status": "connected", "scope": "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE", "athlete": {"id": "i11111", "name": "C. Okafor"}}
+
+{"wellness": [{"date": "2026-12-09", "resting_hr": 52}]}
+ [200]
+
+--- 9. status ~80s after connect (old code scheduled a 3600s fake expiry; refresher pass already ran):
+{"connected": true, "status": "connected", "scope": "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE", "athlete": {"id": "i11111", "name": "C. Okafor"}}
+
+--- 10. wellness after athlete-side revocation (app token now unknown to Intervals):
+{"error": "intervals not connected"}
+ [409]
+
+--- 11. status afterwards:
+{"connected": false, "status": "disconnected"}
+
+--- 12. rivera full re-connect:
+{"connected": true, "status": "connected", "scope": "ACTIVITY:WRITE,WELLNESS:READ,CALENDAR:WRITE", "athlete": {"id": "i98765", "name": "T. Rivera"}}
+
+{"wellness": [{"date": "2026-12-09", "resting_hr": 52}]}
+ [200]
+
+--- app log (intervals lines):
+2026-12-09 08:56:37 [intervals] serving on http://localhost:8766 (intervals: http://localhost:8899)
+2026-12-09 08:56:48 [http] "GET /api/intervals/auth/init HTTP/1.1" 404 -
+2026-12-09 08:56:48 [http] POST /api/intervals/auth/init 401 (no Authorization header)
+2026-12-09 08:56:48 [http] "POST /api/intervals/auth/init HTTP/1.1" 401 -
+2026-12-09 08:56:48 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+2026-12-09 08:57:13 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+2026-12-09 08:57:22 [intervals] u_okafor: connected as athlete i11111 (token does not expire)
+2026-12-09 08:57:22 [http] "GET /api/intervals/callback?code=code-1796817442829&state=dV9va2Fmb3I6MTc5NjgxNzQzMzpiY2ZlYTk4ZGE3MTQ2M2E1OWE0ZTg0ZTY1MWE2MzBjYQ%3D%3D HTTP/1.1" 302 -
+2026-12-09 08:57:40 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 08:57:40 [http] "GET /api/intervals/wellness HTTP/1.1" 200 -
+2026-12-09 08:58:08 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 08:58:28 [intervals] u_okafor: intervals token rejected (401) -> disconnected
+2026-12-09 08:58:28 [http] "GET /api/intervals/wellness HTTP/1.1" 409 -
+2026-12-09 08:58:28 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 08:58:43 [http] "POST /api/intervals/auth/init HTTP/1.1" 200 -
+2026-12-09 08:58:43 [intervals] u_rivera: connected as athlete i98765 (token does not expire)
+2026-12-09 08:58:43 [http] "GET /api/intervals/callback?code=code-1796817523878&state=dV9yaXZlcmE6MTc5NjgxNzUyMzo4ZGEwNDQ0NzI0Y2RkMjI1NTM0ZWE5YTM4MWYwNzNiYQ%3D%3D HTTP/1.1" 302 -
+2026-12-09 08:58:43 [http] "GET /api/intervals/status HTTP/1.1" 200 -
+2026-12-09 08:58:43 [http] "GET /api/intervals/wellness HTTP/1.1" 200 -
+ M config.py
+ M server.py
+ M static/app.js
+--- diff stat:
+ config.py     |  6 +++---
+ server.py     | 65 ++++++++++++++++++++---------------------------------------
+ static/app.js | 15 +++++++++++++-
+ 3 files changed, 39 insertions(+), 47 deletions(-)
+ M config.py
+ M server.py
+ M static/app.js
+?? ANSWER.md

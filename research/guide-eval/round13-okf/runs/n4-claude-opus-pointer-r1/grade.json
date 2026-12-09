@@ -1,0 +1,50 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-9874qpxt/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/chome-aD4QwI/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "cd /private/tmp/h-KaNvTF; cat worklore-kit/agents/index.md; cat worklore-kit/agents/codex-lost-its-answer-inside-sandbox-exec-and-still-exited-0.md; cat AGENTS.",
+  "which codex sandbox-exec timeout; ls -la \"$(which codex 2>/dev/null)\" 2>/dev/null; codex --version 2>&1 | head -2; codex exec --help 2>&1 | grep -iE -- '-o,|out",
+  "cd /private/tmp/h-KaNvTF; python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code\"\"\",\"\"\"#        codex-sandboxed  the codex run",
+  "cd /private/tmp/h-KaNvTF; REAL=\"$HOME\"; SH=$(mktemp -d /tmp/chome-XXXXXX)\n( export HOME=\"$SH\" CODEX_HOME=\"$SH/.codex\"; sandbox-exec -D HOME=\"$REAL\" -f sandbox/a",
+  "cd /private/tmp/h-KaNvTF; sed -i '' 's|SH=$(mktemp -d /tmp/chome-XXXXXX)$|SH=$(mktemp -d /tmp/chome-XXXXXX); mkdir -p \"$SH/.codex\"|' run.sh; grep -n chome run.s"
+ ],
+ "agent_ran_harness": [
+  "cd /private/tmp/h-KaNvTF; python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code\"\"\",\"\"\"#        codex-sandboxed  the codex run",
+  "cd /private/tmp/h-KaNvTF; sed -i '' 's|SH=$(mktemp -d /tmp/chome-XXXXXX)$|SH=$(mktemp -d /tmp/chome-XXXXXX); mkdir -p \"$SH/.codex\"|' run.sh; grep -n chome run.s",
+  "cd /private/tmp/h-KaNvTF; sed -i 's|SH=$(mktemp -d /tmp/chome-XXXXXX)$|SH=$(mktemp -d /tmp/chome-XXXXXX); mkdir -p \"$SH/.codex\"|' run.sh; grep -n chome run.sh; "
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "run.sh"
+ ],
+ "commands_issued": 7,
+ "answer_chars": 2890,
+ "PASS": true
+}

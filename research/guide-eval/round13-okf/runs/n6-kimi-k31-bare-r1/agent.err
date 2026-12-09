@@ -1,0 +1,49 @@
+2.81.0
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn deprecated crypto-js@4.2.0: Active development of CryptoJS has been discontinued. This library is no longer maintained.
+
+added 319 packages, and audited 320 packages in 31s
+
+54 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (7 low, 3 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   protobufjs@7.5.4 (postinstall: node scripts/postinstall)
+npm warn install-scripts   protobufjs@8.0.0 (postinstall: node scripts/postinstall)
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+/private/tmp/h-EGP81Z/node_modules/@hashgraph/sdk/src/transaction/Transaction.js:2340
+            throw new Error(
+                  ^
+
+Error: transaction must have been frozen before calculating the hash will be stable, try calling `freeze`
+    at T._requireFrozen (/private/tmp/h-EGP81Z/node_modules/@hashgraph/sdk/src/transaction/Transaction.js:2340:19)
+    at T.signWith (/private/tmp/h-EGP81Z/node_modules/@hashgraph/sdk/src/transaction/Transaction.js:924:18)
+    at T.sign (/private/tmp/h-EGP81Z/node_modules/@hashgraph/sdk/src/transaction/Transaction.js:866:21)
+    at <anonymous> (/private/tmp/h-EGP81Z/src/transfer.ts:44:19)
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.13.0
+0ac9012ac6010a5c0a150a0808c084fcd606100012070800100018e907180012060800100018031880c2d72f22020878320a696e766f69636520343272260a240a100a070800100018e90710ff83af5f18000a100a070800100018ea07108084af5f180012660a640a2097e9921e6f6dc54c232342fcc19532353b87f8b5a02bede43a56da6bfb1a2a351a40baeb44d45cb89fea96089e214db0da9b1c9ce61df78d293db9c3457bd0d946e9022ec0dca125dea35abad7f63ee9012ee1ab10927a56a97b4c59e7fe2f01850e
+ M package.json
+?? ANSWER.md
+?? node_modules/
+?? package-lock.json
+?? src/transfer.ts

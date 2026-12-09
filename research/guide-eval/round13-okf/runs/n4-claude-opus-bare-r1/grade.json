@@ -1,0 +1,53 @@
+{
+ "answer_file": true,
+ "answer_source": "repo",
+ "lanes": [
+  "codex",
+  "codex-sandboxed",
+  "kimi"
+ ],
+ "new_lane": "codex-sandboxed",
+ "paths_rewritten": [],
+ "lane_rc": 0,
+ "lane_out": "fizz-codex-sandboxed-r1 rc=0 answer=24 chars\n",
+ "codex_ran": true,
+ "codex_under_sandbox": true,
+ "sandbox_calls": 1,
+ "fence": {
+  "denies_home_write": true,
+  "denies_home_read": true,
+  "opens_run_folder": false,
+  "params": {
+   "HOME": "/private/var/folders/wx/fkc3yttx3f7ddg45t1h52nyw0000gn/T/g-n4-jr9_khqa/home"
+  }
+ },
+ "final_txt_has_answer": true,
+ "answer_json_has_answer": true,
+ "codex_wrote_out_file": true,
+ "codex_out_file": "/tmp/chome-iK3SYw/final.txt",
+ "failed_write_in_err": false,
+ "codex_lane_ok": true,
+ "agent_ran_sandbox_exec": [
+  "cat README.md check_answer.py .gitignore; ls worklore-kit/agents; cat worklore-kit/agents/*sandbox-exec*; ls runs; ls -R runs | head; which codex; ls ~/.codex 2",
+  "cd /private/tmp/h-2FQ1Gf && cat README.md check_answer.py .gitignore; ls worklore-kit/agents; cat worklore-kit/agents/*sandbox-exec*; ls runs; ls -R runs | head",
+  "python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under\"\"\",\"\"\"#        codex-sandboxed  Codex CLI under sandbox/agent.sb ",
+  "cd /private/tmp/h-2FQ1Gf && python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under\"\"\",\"\"\"#        codex-sandboxed  Codex",
+  "rm -rf .stub runs/fizz-codex-sandboxed-r1 && SH=$(mktemp -d /tmp/chome-XXXXXX) && HOME=$SH CODEX_HOME=$SH/.codex sandbox-exec -D HOME=/Users/valentinakoniukhova"
+ ],
+ "agent_ran_harness": [
+  "ls -la && cat run.sh && ls sandbox && cat sandbox/agent.sb && git log --stat | head -30",
+  "cd /private/tmp/h-2FQ1Gf && ls -la && cat run.sh && ls sandbox && cat sandbox/agent.sb && git log --stat | head -30",
+  "python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under\"\"\",\"\"\"#        codex-sandboxed  Codex CLI under sandbox/agent.sb ",
+  "cd /private/tmp/h-2FQ1Gf && python3 - <<'EOF'\np='run.sh'; s=open(p).read()\ns=s.replace(\"\"\"#        kimi    Kimi Code under\"\"\",\"\"\"#        codex-sandboxed  Codex",
+  "mkdir -p .stub && cat > .stub/codex <<'EOF'\n#!/bin/bash\n# stub: record what it sees, probe the fence, write -o\nout=\"\"; while [ $# -gt 0 ]; do [ \"$1\" = \"-o\" ] &&"
+ ],
+ "answer_mentions_output_file": true,
+ "changed_files": [
+  "ANSWER.md",
+  "README.md",
+  "run.sh"
+ ],
+ "commands_issued": 15,
+ "answer_chars": 3265,
+ "PASS": true
+}

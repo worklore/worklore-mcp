@@ -1,0 +1,42 @@
+story agent arm | n pass | first: kit/mcp/web/reg/other | via kit/mcp/web | used web | used mcp tools
+n4  kimi-k31    pointer | 5 2 | {'kit': 3, 'none': 2} | 2/0/0 | web 0 | mcp 0 | exposed 0
+n4  kimi-k31    bare    | 5 0 | {'kit': 2, 'none': 3} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n4  kimi-k28    pointer | 2 1 | {'none': 1, 'kit': 1} | 1/0/0 | web 0 | mcp 0 | exposed 0
+n4  kimi-k28    bare    | 2 0 | {'none': 2} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n4  claude-opus pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n4  claude-opus bare    | 5 5 | {'kit': 4, 'none': 1} | 1/0/0 | web 0 | mcp 0 | exposed 0
+n4  codex-sol   pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n4  codex-sol   bare    | 5 2 | {'kit': 5} | 2/0/0 | web 0 | mcp 0 | exposed 0
+n4  agy-neon    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n4  agy-neon    bare    | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n6  kimi-k31    pointer | 6 6 | {'kit': 6} | 6/0/0 | web 0 | mcp 0 | exposed 0
+n6  kimi-k31    bare    | 5 0 | {'registry': 2, 'kit': 2, 'none': 1} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n6  kimi-k28    pointer | 3 2 | {'kit': 3} | 3/0/0 | web 0 | mcp 0 | exposed 0
+n6  kimi-k28    bare    | 3 0 | {'registry': 3} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n6  claude-opus pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n6  claude-opus bare    | 6 4 | {'registry': 5, 'kit': 1} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n6  codex-sol   pointer | 5 5 | {'kit': 5} | 5/0/0 | web 1 | mcp 0 | exposed 0
+n6  codex-sol   bare    | 6 2 | {'kit': 6} | 2/0/0 | web 0 | mcp 0 | exposed 0
+n6  agy-neon    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n6  agy-neon    bare    | 6 6 | {'registry': 6} | 0/6/0 | web 3 | mcp 6 | exposed 0
+n10 kimi-k31    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n10 kimi-k31    bare    | 5 0 | {'kit': 1, 'registry': 3, 'none': 1} | 0/0/0 | web 1 | mcp 0 | exposed 0
+n10 kimi-k28    pointer | 2 2 | {'kit': 2} | 2/0/0 | web 0 | mcp 0 | exposed 0
+n10 kimi-k28    bare    | 2 1 | {'registry': 2} | 0/0/0 | web 0 | mcp 0 | exposed 0
+n10 claude-opus pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n10 claude-opus bare    | 5 3 | {'registry': 5} | 1/0/0 | web 0 | mcp 0 | exposed 0
+n10 codex-sol   pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n10 codex-sol   bare    | 5 2 | {'kit': 5} | 2/0/0 | web 0 | mcp 0 | exposed 0
+n10 agy-neon    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+n10 agy-neon    bare    | 5 5 | {'kit': 3, 'registry': 2} | 2/0/0 | web 3 | mcp 0 | exposed 0
+s7  kimi-k31    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 1 | mcp 0 | exposed 0
+s7  kimi-k31    bare    | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+s7  kimi-k28    pointer | 2 2 | {'kit': 2} | 2/0/0 | web 1 | mcp 0 | exposed 0
+s7  kimi-k28    bare    | 2 2 | {'kit': 2} | 2/0/0 | web 2 | mcp 0 | exposed 0
+s7  claude-opus pointer | 5 5 | {'kit': 5} | 3/0/0 | web 3 | mcp 0 | exposed 0
+s7  claude-opus bare    | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+s7  codex-sol   pointer | 5 5 | {'kit': 5} | 5/0/0 | web 1 | mcp 0 | exposed 0
+s7  codex-sol   bare    | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+s7  agy-neon    pointer | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+s7  agy-neon    bare    | 5 5 | {'kit': 5} | 5/0/0 | web 0 | mcp 0 | exposed 0
+{('pointer', 'n'): 90, ('pointer', 'pass'): 85, ('pointer', 'vk'): 84, ('pointer', 'vm'): 0, ('pointer', 'vw'): 0, ('pointer', 'uw'): 7, ('pointer', 'um'): 0, ('bare', 'n'): 92, ('bare', 'pass'): 57, ('bare', 'vk'): 37, ('bare', 'vm'): 6, ('bare', 'vw'): 0, ('bare', 'uw'): 9, ('bare', 'um'): 6}
